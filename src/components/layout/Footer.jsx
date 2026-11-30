@@ -20,8 +20,7 @@ const footerLinks = [
             { label: "Home", href: "/" },
             { label: "About Us", href: "/about-us" },
             { label: "Our Products", href: "/our-products" },
-            { label: "Our Projects", href: "/#projects" },
-            { label: "Industries", href: "/#industries" },
+            { label: "Gallery", href: "/gallery" },
             { label: "Contact Us", href: "/contact-us" },
         ],
     },
@@ -39,7 +38,6 @@ const footerLinks = [
         title: "Company",
         links: [
             { label: "Our Story", href: "/about-us" },
-            { label: "Our Projects", href: "/gallery" },
             { label: "Rack Solutions", href: "/our-products" },
             { label: "Sitemap", href: "/sitemap" },
             { label: "Contact", href: "/contact-us" },

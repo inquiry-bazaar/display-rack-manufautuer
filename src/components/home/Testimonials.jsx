@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ArrowLeft, ArrowRight, Star } from "lucide-react";
+import InquiryPopup from "../layout/InquiryPopup";
 
 const testimonials = [
     {
@@ -68,6 +69,8 @@ export default function Testimonials() {
     const [paused, setPaused] = useState(false);
     const [reducedMotion, setReducedMotion] = useState(false);
     const touchStart = useRef(null);
+      const [openPopup, setOpenPopup] = useState(false);
+
 
     useEffect(() => {
         const media = window.matchMedia(
@@ -148,8 +151,8 @@ export default function Testimonials() {
                             create organized, functional, and beautiful stores.
                         </p>
 
-                        <Link
-                            href="/contact-us"
+                        <button
+                            onClick={() => setOpenPopup(true)}
                             className="group mt-7 inline-flex items-center gap-3"
                         >
                             <span className="rounded-full bg-white px-6 py-3 text-sm font-bold text-primary transition-colors duration-300 group-hover:bg-secondary group-hover:text-white">
@@ -159,7 +162,7 @@ export default function Testimonials() {
                             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary transition-colors duration-300 group-hover:bg-secondary group-hover:text-white">
                                 <ArrowUpRight size={19} />
                             </span>
-                        </Link>
+                        </button>
                     </div>
                 </div>
 
@@ -333,6 +336,14 @@ export default function Testimonials() {
                     {String(testimonials.length).padStart(2, "0")}
                 </p> */}
             </div>
+
+            {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
         </section>
+
+
     );
 }

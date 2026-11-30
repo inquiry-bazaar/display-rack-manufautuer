@@ -112,7 +112,7 @@ export default function GurugramProjects() {
           {/* VIEW ALL BUTTON */}
 
           <motion.a
-            href="/projects"
+            href="/gallery"
             initial={{ opacity: 0, x: 20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -137,7 +137,8 @@ export default function GurugramProjects() {
         >
 
           {projects.map((project, index) => (
-            <motion.article
+            <motion.a
+            href="/gallery"
               key={project.title}
               variants={cardAnimation}
               whileHover={{
@@ -194,7 +195,7 @@ export default function GurugramProjects() {
 
               </div>
 
-            </motion.article>
+            </motion.a>
           ))}
 
         </motion.div>

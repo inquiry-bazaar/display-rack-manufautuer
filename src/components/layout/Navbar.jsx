@@ -33,7 +33,7 @@ import InquiryPopup from "./InquiryPopup";
 
 const PHONE = "+918587901795"; // Add actual phone number
 const EMAIL = "aryaindustry36@gmail.com"; // Add actual email
-const WHATSAPP = "https://wa.me/918587901795"; // Add number with country code, e.g. 919876543210
+const WHATSAPP = "918587901795"; // Add number with country code, e.g. 919876543210
 
 const navLinks = [
   { name: "Home", href: "/" },
@@ -527,14 +527,13 @@ export default function Navbar() {
                 WhatsApp
               </a>
 
-              <Link
-                href="/contact-us"
-                onClick={() => setMenuOpen(false)}
+              <button
+                onClick={() => setOpenPopup(true)}
                 className="flex items-center justify-center gap-2 rounded-lg bg-secondary px-3 py-3.5 text-sm font-bold text-white"
               >
                 Free Layout
                 <ArrowUpRight size={16} />
-              </Link>
+              </button>
             </div>
 
             {/* Mobile contact information */}

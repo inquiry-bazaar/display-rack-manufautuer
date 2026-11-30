@@ -13,10 +13,13 @@ import {
     VolumeX,
     ChevronDown,
 } from "lucide-react";
+import InquiryPopup from "../layout/InquiryPopup";
 
 export default function Hero() {
     const heroRef = useRef(null);
     const videoRef = useRef(null);
+      const [openPopup, setOpenPopup] = useState(false);
+
 
     const [isPlaying, setIsPlaying] = useState(false);
     const [isMuted, setIsMuted] = useState(true);
@@ -225,8 +228,8 @@ export default function Hero() {
                         </Link>
 
                         {/* Secondary Button */}
-                        <Link
-                            href="/contact-us"
+                        <buttom
+                          onClick={() => setOpenPopup(true)}
                             className="hero-button group inline-flex min-h-[56px] shrink-0 items-center justify-center gap-3 whitespace-nowrap rounded-lg border-2 border-white bg-white/15 px-7 py-4 text-sm font-bold text-white backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:text-primary sm:px-9"
                         >
                             <span>
@@ -237,10 +240,15 @@ export default function Hero() {
                                 size={19}
                                 className="shrink-0 transition-transform duration-300 group-hover:translate-x-1"
                             />
-                        </Link>
+                        </buttom>
                     </div>
                 </div>
             </div>
+            {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
         </section>
     );
 }

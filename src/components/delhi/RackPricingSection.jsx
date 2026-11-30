@@ -1,6 +1,6 @@
 
 "use client";
-
+import {useState} from 'react'
 import { motion } from "framer-motion";
 import {
   Tag,
@@ -18,6 +18,7 @@ import {
   ChevronRight,
   IndianRupee,
 } from "lucide-react";
+import InquiryPopup from "../layout/InquiryPopup";
 
 const rackPrices = [
   {
@@ -155,6 +156,8 @@ function RackIllustration({ type }) {
 }
 
 export default function RackPricingSection() {
+  const [openPopup, setOpenPopup] = useState(false);
+
   return (
     <section className="relative w-full overflow-hidden bg-white px-4 py-6 sm:px-6 lg:px-10 lg:py-16">
 
@@ -236,16 +239,16 @@ export default function RackPricingSection() {
 
           {/* CTA */}
 
-          <motion.a
+          <motion.button
             variants={itemVariants}
-            href="https://wa.me/918587901795"
+            onClick={() => setOpenPopup(true)}
             whileHover={{ scale: 1.035 }}
             whileTap={{ scale: 0.97 }}
             className="mt-6 md:mt-9 flex w-fit items-center justify-center gap-6 rounded-full bg-gradient-to-r from-[#ff7300] to-[#ed5900] px-9 py-4 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-shadow hover:shadow-orange-500/40 sm:text-base"
           >
             Get the Exact Price for My Shop
             <ArrowRight size={25} />
-          </motion.a>
+          </motion.button>
         </motion.div>
 
         {/* RIGHT PRICE TABLE */}
@@ -464,6 +467,13 @@ export default function RackPricingSection() {
           </motion.div>
         </div>
       </motion.div>
+      
+      {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
     </section>
+    
   );
 }

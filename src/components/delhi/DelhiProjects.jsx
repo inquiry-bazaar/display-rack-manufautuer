@@ -140,7 +140,7 @@ export default function DelhiProjects() {
           {/* VIEW ALL */}
 
           <Link
-            href="/projects"
+            href="/gallery"
             className="group flex w-fit shrink-0 items-center gap-5 rounded-full border-[1.5px] border-[#ff6900] px-8 py-4 text-base font-extrabold text-[#102443] transition-all duration-300 hover:bg-[#ff6900] hover:text-white"
           >
             View All Projects
@@ -222,7 +222,7 @@ export default function DelhiProjects() {
               {/* PROJECT BUTTON */}
 
               <Link
-                href={project.link}
+                href="/gallery"
                 className="group/btn mt-auto mt-7 flex  items-center justify-center gap-5 rounded-full bg-[#ff6900] px-7 py-4 md:px-3 md:py-4 text-sm font-extrabold text-white transition-all duration-300 hover:bg-[#e95b00] hover:shadow-lg hover:shadow-orange-500/25"
               >
                 View Project

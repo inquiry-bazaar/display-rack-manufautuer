@@ -2,6 +2,7 @@
 "use client";
 
 import Image from "next/image";
+import {useState} from 'react'
 import { motion } from "framer-motion";
 
 import {
@@ -15,6 +16,7 @@ import {
   FaWarehouse,
   FaShoppingBag,
 } from "react-icons/fa";
+import InquiryPopup from "../layout/InquiryPopup";
 
 const storeTypes = [
   {
@@ -88,6 +90,8 @@ const cardVariants = {
 };
 
 export default function GurugramStoreTypes() {
+  const [openPopup, setOpenPopup] = useState(false);
+
   return (
     <section className="relative isolate w-full overflow-hidden bg-[#fbfcff] px-4 py-7 sm:px-6 lg:px-9 lg:py-16">
 
@@ -181,6 +185,7 @@ export default function GurugramStoreTypes() {
 
             return (
               <motion.article
+              onClick={() => setOpenPopup(true)}
                 key={store.id}
                 variants={cardVariants}
                 whileHover={{
@@ -265,6 +270,13 @@ export default function GurugramStoreTypes() {
         </motion.div>
 
       </div>
+
+      
+      {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
 
     </section>
   );

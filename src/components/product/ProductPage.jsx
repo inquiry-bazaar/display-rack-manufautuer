@@ -981,7 +981,7 @@ export default function ProductPage({
                                                         </div>
 
                                                         <div>
-                                                            <h4 className="font-heading text-sm font-extrabold text-primary">
+                                                            <h4 className="font-heading mt-3 text-sm font-extrabold text-primary">
                                                                 {title}
                                                             </h4>
 

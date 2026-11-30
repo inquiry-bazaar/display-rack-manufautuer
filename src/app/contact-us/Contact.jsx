@@ -182,7 +182,7 @@ export default function Contact() {
             </div>
 
             <a
-              href="https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915"
+              href="https://www.google.com/maps?ll=28.620954,76.995806&z=16&t=m&hl=en&gl=IN&mapclient=embed&cid=17987371774268154630"
               target="_blank"
               rel="noopener noreferrer"
               className="group inline-flex w-fit items-center gap-3 rounded-full border border-primary/15 bg-white px-6 py-3.5 text-sm font-semibold text-primary transition-all hover:border-secondary hover:bg-secondary hover:text-white"
@@ -221,10 +221,10 @@ export default function Contact() {
                 <p className="text-sm font-semibold text-primary">
                   Arya Industry
                 </p>
-                <p className="max-w-2xl text-xs leading-5 text-muted">
+                <Link href="https://www.google.com/maps?ll=28.620954,76.995806&z=16&t=m&hl=en&gl=IN&mapclient=embed&cid=17987371774268154630" className="max-w-2xl text-xs leading-5 text-muted">
                   Ground Floor, Plot at Kh. No. 13, 18/1 and 8G, Near Coca-Cola
                   Factory, Najafgarh, South West Delhi - 110043
-                </p>
+                </Link>
               </div>
             </div>
 

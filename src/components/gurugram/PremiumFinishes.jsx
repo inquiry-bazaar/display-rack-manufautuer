@@ -65,7 +65,7 @@ const cardVariants = {
 };
 
 export default function PremiumFinishes() {
-  const whatsappNumber = "91XXXXXXXXXX";
+  const whatsappNumber = "918587901795";
 
   const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Hello, I want to see premium supermarket rack finish samples for my Gurugram store."

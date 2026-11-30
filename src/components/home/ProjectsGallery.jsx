@@ -152,7 +152,7 @@ function ProjectCard({ project, index, total }) {
                     </div>
 
                     <Link
-                        href="/contact-us"
+                        href="/gallery"
                         className="group inline-flex w-fit items-center gap-3 rounded-full bg-primary py-3 pl-5 pr-3 text-xs font-bold text-white transition-colors duration-300 hover:bg-secondary sm:text-sm"
                     >
                         Explore Project

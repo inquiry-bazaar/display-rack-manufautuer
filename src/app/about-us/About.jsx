@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useRef } from "react";
+import React, { useRef ,useState} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import CountUp from "react-countup";
@@ -21,6 +21,7 @@ import {
 import TeamMissionVision from "@/components/about/TeamMissionVision";
 import WhyChooseUs from "@/components/home/WhyChooseUs";
 import CTASection from "@/components/home/CTASection";
+import InquiryPopup from "@/components/layout/InquiryPopup";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -55,6 +56,8 @@ const stats = [
 
 export default function About() {
     const rootRef = useRef(null);
+      const [openPopup, setOpenPopup] = useState(false);
+
 
     const { ref: statsRef, inView: statsInView } = useInView({
         triggerOnce: true,
@@ -344,8 +347,8 @@ export default function About() {
 
                             {/* Button */}
                             <div className="about-content-reveal mt-5">
-                                <Link
-                                    href="/contact-us"
+                                <button
+                                   onClick={() => setOpenPopup(true)}
                                     className="group inline-flex items-center gap-4 rounded-full bg-secondary px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:bg-primary hover:shadow-[0_15px_35px_-12px_rgba(16,42,67,0.4)]"
                                 >
                                     Get In Touch
@@ -354,7 +357,7 @@ export default function About() {
                                         size={19}
                                         className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
                                     />
-                                </Link>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -366,6 +369,12 @@ export default function About() {
             <WhyChooseUs />
 
             <CTASection />
+
+            {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
         </main>
     );
 }

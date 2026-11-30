@@ -13,6 +13,7 @@ import {
   FaArrowRight,
 } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
+import InquiryPopup from "../layout/InquiryPopup";
 
 const features = [
   {
@@ -49,6 +50,8 @@ export default function NoidaHero() {
     openingDate: "",
     shopType: "Society kirana / grocery",
   });
+     const [openPopup, setOpenPopup] = useState(false);
+
 
   const handleChange = (e) => {
     setForm({
@@ -207,8 +210,8 @@ Please share the package price.`;
 
           {/* CTA */}
 
-          <motion.a
-            href="#package-enquiry"
+          <motion.button
+            onClick={() => setOpenPopup(true)}
             whileHover={{ scale: 1.035, y: -3 }}
             whileTap={{ scale: 0.97 }}
             className="mt-7 md:mt-10 inline-flex  items-center justify-center gap-3 rounded-[22px] bg-[#ff6900] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_rgba(255,105,0,0.22)] transition-colors hover:bg-[#ff7d13] sm:px-8 sm:text-base"
@@ -220,7 +223,7 @@ Please share the package price.`;
 
             <FaArrowRight className="ml-1 text-xl" />
 
-          </motion.a>
+          </motion.button>
 
         </motion.div>
 
@@ -375,6 +378,12 @@ Please share the package price.`;
         </motion.div>
 
       </div>
+
+      {openPopup && (
+        <InquiryPopup
+          onClose={() => setOpenPopup(false)}
+        />
+      )}
 
     </section>
   );

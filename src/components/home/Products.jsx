@@ -198,7 +198,7 @@ function ContactCard({ onOpen }) {
                     </button>
 
                     <Link
-                        href="/contact-us"
+                         href="tel:+919711282675"
                         className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/55 px-5 py-3.5 text-xs font-bold text-white transition-all duration-300 hover:border-white hover:bg-white/10 sm:text-sm"
                     >
                         <Phone size={16} />

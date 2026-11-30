@@ -27,21 +27,13 @@ const cities = [
     icon: FaLandmark,
     href: "/supermarket-racks-in-delhi",
   },
-  {
-    name: "Ghaziabad",
-    icon: FaLandmark,
-    href: "/supermarket-racks-in-ghaziabad",
-  },
+ 
   {
     name: "Gurugram",
     icon: FaCity,
     href: "/supermarket-racks-in-gurugram",
   },
-  {
-    name: "Faridabad",
-    icon: FaBuilding,
-    href: "/supermarket-racks-in-faridabad",
-  },
+
 ];
 
 const contactDetails = [

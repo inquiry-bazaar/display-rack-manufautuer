@@ -3,6 +3,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import axios from "axios";
 import categories from "@/utils/data";
 import gsap from "gsap";
+import Link from 'next/link';
 
 const initialForm = {
     name: "",
@@ -415,7 +416,7 @@ Contact: ${formData.phone}`;
                                         <h4 className="mb-2 text-sm font-semibold">
                                             Our Location
                                         </h4>
-                                        <p className="text-sm leading-7 text-white/65">
+                                        <Link  href="https://www.google.com/maps?ll=28.620954,76.995806&z=16&t=m&hl=en&gl=IN&mapclient=embed&cid=17987371774268154630" className="text-sm leading-7 text-white/65">
                                             Arya Industry
                                             <br />
                                             Ground Floor, Plot at Kh. No. 13, 18/1 and 8G,
@@ -423,7 +424,7 @@ Contact: ${formData.phone}`;
                                             Near Coca-Cola Factory, Najafgarh,
                                             <br />
                                             South West Delhi - 110043
-                                        </p>
+                                        </Link>
                                     </div>
                                 </div>
 

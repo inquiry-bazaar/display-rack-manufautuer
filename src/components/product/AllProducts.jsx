@@ -313,7 +313,7 @@ function CategorySidebar({
                 </button>
 
                 <Link
-                    href="/contact-us"
+                   href="tel:+919711282675"
                     className="mt-4 flex items-center justify-center gap-2 text-xs font-semibold text-white/80 hover:text-secondary"
                 >
                     <Phone size={14} />
