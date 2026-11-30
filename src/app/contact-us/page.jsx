@@ -3,9 +3,9 @@ import Contact from './Contact'
 
 
 export const metadata = {
-  title: "Display Steel Rack Price & Free Quote | Arya Insulation",
+  title: "Free Supermarket Rack Quote, Delhi NCR | Arya Insulation",
   description:
-    "Call or WhatsApp +91 85879 01795 for display steel rack prices and a free quote. Factory in Najafgarh, Delhi. Typical delivery in 7 to 10 days, across India.",
+    "Call +91 85879 01795 or send an enquiry for a free supermarket rack quote and store layout. Free installation across Delhi NCR, Monday to Saturday.",
 };
 
 export default function page() {

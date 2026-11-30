@@ -7,10 +7,8 @@ export const dynamic = "force-dynamic";
 export const metadata = {
     title: "Sitemap | Arya Insulation",
     description:
-        "Browse all pages, product categories, rack solutions, and articles from Arya Insulation.",
-    alternates: {
-        canonical: "/sitemap",
-    },
+        "Find every page on the Arya Insulation website: supermarket rack categories, products, projects, store setup articles and contact details.",
+ 
 };
 
 export default function page() {

@@ -20,9 +20,9 @@ const inter = Inter({
 });
 
 export const metadata = {
-  title: "Display Steel Rack Manufacturer in India | Arya Insulation",
+  title: "Supermarket Racks in Delhi NCR | Arya Insulation",
   description:
-    "Display steel rack manufacturer with an in-house unit in Delhi. Powder-coated racks for supermarket, garment, medical and mobile shops. Pan-India supply.",
+    "Supermarket racks for supermarkets, hypermarkets, grocery and departmental stores in Delhi, Noida, Gurugram and Faridabad. Free layout and installation.",
 };
 
 export default function RootLayout({ children }) {

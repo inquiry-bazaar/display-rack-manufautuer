@@ -2,11 +2,11 @@ import React from "react";
 import AllProducts from "@/components/product/AllProducts";
 
 export const metadata = {
-    title: "Display Steel Racks for Every Shop | Arya Insulation",
+    title: "Supermarket Display Racks & Shelving | Arya Insulation",
 
 
     description:
-        "100 display steel racks for supermarket, grocery, fruit and vegetable, garment, shoe, medical, mobile and bakery shops. Custom sizes. Get a quote today.",
+        "86 supermarket display racks for grocery, hypermarket, pharmacy, convenience, bakery, electronics and hardware stores. Custom sizes and a free store layout.",
 
 
 

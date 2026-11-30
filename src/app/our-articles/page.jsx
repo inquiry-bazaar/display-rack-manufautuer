@@ -3,9 +3,9 @@ import Articles from './Articles'
 
 
 export const metadata = {
-  title: "Display Steel Rack Guides & Retail Tips | Arya Insulation",
+  title: "Supermarket Rack Layout & Setup Tips | Arya Insulation",
   description:
-    "Guides on choosing display steel racks, shelf load, powder-coated finishes and retail store layouts, written by the Arya Insulation manufacturing team.",
+    "Tips on supermarket rack layouts, shelving plans and choosing the right supermarket racks for your store, from the Arya Insulation team in Delhi NCR.",
 };
 
 export default function page() {
