@@ -18,7 +18,7 @@ export default function page() {
    <StatsSection/>
    <NoidaPackages/>
    <NoidaRackChecklist/>
-   <Products/>
+   <Products city={"Nodia"}/>
    <RackProductGuide/>
    <NoidaAreas/>
    <NoidaPlanningGuide/>

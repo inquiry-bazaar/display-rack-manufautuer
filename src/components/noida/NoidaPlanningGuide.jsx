@@ -65,7 +65,7 @@ const itemVariants = {
 
 export default function NoidaPlanningGuide() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-white px-5 py-14 sm:px-8  lg:px-12 lg:py-16">
+    <section className="relative isolate w-full overflow-hidden bg-white px-5 py-6 sm:px-8  md:px-12 md:py-14">
 
       {/* BACKGROUND DECORATION */}
 
@@ -92,9 +92,9 @@ export default function NoidaPlanningGuide() {
               transition={{ duration: 0.6 }}
               className="mb-3 inline-flex items-center gap-3 rounded-full bg-[#fff0e5] px-5 py-3"
             >
-              <FaLayerGroup className="text-[27px] text-[#f36b0b]" />
+              <FaLayerGroup className="text-[19px] md:text-[27px] text-[#f36b0b]" />
 
-              <span className="text-sm font-extrabold tracking-wide text-[#102443]">
+              <span className="text-xs md:text-sm font-extrabold tracking-wide text-[#102443]">
                 PLANNING GUIDE
               </span>
             </motion.div>
@@ -106,7 +106,7 @@ export default function NoidaPlanningGuide() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl font-extrabold leading-[1.08] tracking-tight text-[#102443] sm:text-4xl "
+              className="text-2xl font-extrabold leading-[1.08] tracking-tight text-[#102443] sm:text-4xl "
             >
               Planning Racks for a{" "}
               <span className="text-[#f36b0b]">
@@ -121,7 +121,7 @@ export default function NoidaPlanningGuide() {
               whileInView={{ width: 82 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.3 }}
-              className="mt-3 h-[5px] rounded-full bg-[#ff6900]"
+              className="mt-3 h-[5px] hidden md:block rounded-full bg-[#ff6900]"
             />
 
             {/* TIMELINE */}
@@ -162,7 +162,7 @@ export default function NoidaPlanningGuide() {
                         rotate: 3,
                       }}
                       transition={{ duration: 0.3 }}
-                      className="flex h-[105px] w-[105px] shrink-0 items-center justify-center rounded-[27px] bg-gradient-to-br from-[#fff3e9] to-[#ffeadc] sm:h-[70px] sm:w-[70px]"
+                      className="flex h-[75px] w-[75px] shrink-0 items-center justify-center rounded-[27px] bg-gradient-to-br from-[#fff3e9] to-[#ffeadc] sm:h-[70px] sm:w-[70px]"
                     >
                       <Icon className="text-[25px] text-[37px] text-[#102b49] drop-shadow-[2px_2px_0px_#ff8b25] " />
                     </motion.div>
@@ -175,7 +175,7 @@ export default function NoidaPlanningGuide() {
                         {step.title}
                       </h3>
 
-                      <p className="mt-2 max-w-[600px] text-[10px] leading-[1.55] text-[#354960] sm:text-[15px] ">
+                      <p className="mt-2 max-w-[600px] text-[12px] md:leading-[1.55] text-[#354960] sm:text-[15px] ">
                         {step.description}
                       </p>
 

@@ -125,7 +125,7 @@ export default function NoidaAreas() {
 
           {/* HEADING */}
 
-          <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl ">
+          <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl ">
             Supermarket Racks in{" "}
             <span className="text-[#f36b0b]">
               Noida, Greater Noida & Noida Extension
@@ -174,7 +174,7 @@ export default function NoidaAreas() {
                   <div className="absolute -right-5 -top-5 h-15 w-15 rounded-full bg-white/50 blur-xl" />
 
                   <Icon
-                    className="relative z-10 text-[72px] text-[#102b49] drop-shadow-[2px_3px_0px_#ff9a32] transition-transform duration-300 group-hover:scale-110 sm:text-[42px]"
+                    className="relative z-10 text-[42px] text-[#102b49] drop-shadow-[2px_3px_0px_#ff9a32] transition-transform duration-300 group-hover:scale-110 sm:text-[42px]"
                   />
 
                 </motion.div>
@@ -183,7 +183,7 @@ export default function NoidaAreas() {
 
                 <div className="min-w-0 flex-1 py-2">
 
-                  <h3 className="text-[13px] font-extrabold leading-tight tracking-tight text-[#102443] sm:text-[25px] ">
+                  <h3 className="text-[17px] font-extrabold leading-tight tracking-tight text-[#102443] sm:text-[25px] ">
                     {area.title}
                   </h3>
 
@@ -193,7 +193,7 @@ export default function NoidaAreas() {
 
                   {/* DESCRIPTION */}
 
-                  <p className="text-[10px] leading-[1.55] text-[#243950] sm:text-sm">
+                  <p className="text-[13px] leading-[1.55] text-[#243950] sm:text-sm">
                     {area.description}
                   </p>
 

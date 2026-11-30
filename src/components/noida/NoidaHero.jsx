@@ -147,7 +147,7 @@ Please share the package price.`;
 
           {/* HEADING */}
 
-          <h1 className="text-[43px] font-extrabold leading-[1.08] tracking-tight sm:text-6xl  ">
+          <h1 className="text-[33px] font-extrabold leading-[1.08] tracking-tight sm:text-6xl  ">
 
             Supermarket Rack
             <br />
@@ -165,14 +165,14 @@ Please share the package price.`;
 
           {/* DESCRIPTION */}
 
-          <p className="mt-9 max-w-[570px] text-lg leading-[1.55] text-[#e1e8ef] sm:text-base ">
+          <p className="mt-9 max-w-[570px] text-base md:leading-[1.55] text-[#e1e8ef] sm:text-base ">
             Fixed-price rack packages for new shops,
             fitted before your opening day.
           </p>
 
           {/* FEATURES */}
 
-          <div className="mt-9 grid grid-cols-4 divide-x divide-white/30">
+          <div className="mt-9 grid grid-cols-3 md:grid-cols-4 divide-x divide-white/30">
 
             {features.map((feature, index) => {
               const Icon = feature.icon;
@@ -191,7 +191,7 @@ Please share the package price.`;
 
                   <Icon className="mb-3 text-[18px] text-[#ff7900] sm:text-[28px]" />
 
-                  <h3 className="text-sm font-extrabold leading-tight sm:text-base">
+                  <h3 className="text-xs font-extrabold leading-tight sm:text-base">
                     {feature.title}
                   </h3>
 
@@ -211,7 +211,7 @@ Please share the package price.`;
             href="#package-enquiry"
             whileHover={{ scale: 1.035, y: -3 }}
             whileTap={{ scale: 0.97 }}
-            className="mt-10 inline-flex  items-center justify-center gap-3 rounded-[22px] bg-[#ff6900] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_rgba(255,105,0,0.22)] transition-colors hover:bg-[#ff7d13] sm:px-8 sm:text-base"
+            className="mt-7 md:mt-10 inline-flex  items-center justify-center gap-3 rounded-[22px] bg-[#ff6900] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_rgba(255,105,0,0.22)] transition-colors hover:bg-[#ff7d13] sm:px-8 sm:text-base"
           >
 
             <FaCalendarAlt className="text-[10px] md:text-[20px]" />
@@ -242,12 +242,12 @@ Please share the package price.`;
 
           {/* FORM HEADING */}
 
-          <div className="mb-6 flex items-center gap-5">
+          <div className="mb-6 flex items-center gap-3 md:gap-5">
 
-            <FaStore className="shrink-0 text-[17px] text-[#ff6900] sm:text-[55px]" />
+            <FaStore className="shrink-0 text-[47px] text-[#ff6900] sm:text-[55px]" />
 
             <div>
-              <h2 className="text-[25px] font-extrabold leading-[1.12] tracking-tight sm:text-[21px]">
+              <h2 className="text-[25px] font-bold leading-[1.12] tracking-tight sm:text-[21px]">
                 Get a Rack Package
                 <br />
                 for My Shop
@@ -265,7 +265,7 @@ Please share the package price.`;
             {/* NAME */}
 
             <div>
-              <label className="mb-2 block text-[9px] sm:text-sm font-bold ">
+              <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
                 Name
               </label>
 
@@ -283,7 +283,7 @@ Please share the package price.`;
             {/* MOBILE */}
 
             <div>
-              <label className="mb-2 block ttext-[9px] sm:text-sm font-bold ">
+              <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
                 Mobile / WhatsApp number
               </label>
 
@@ -304,7 +304,7 @@ Please share the package price.`;
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
               <div>
-                <label className="mb-2 block  font-bold text-[9px] sm:text-sm ">
+               <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
                   Sector / Society
                 </label>
 
@@ -319,7 +319,7 @@ Please share the package price.`;
               </div>
 
               <div>
-                <label className="mb-2 block  font-bold text-[9px] sm:text-sm">
+                <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
                   Planned opening
                 </label>
 
@@ -338,7 +338,7 @@ Please share the package price.`;
             {/* SHOP TYPE */}
 
             <div>
-              <label className="mb-2 block text-[15px] font-bold text-[9px] sm:text-sm">
+             <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
                 Type of shop
               </label>
 

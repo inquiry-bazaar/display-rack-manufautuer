@@ -18,7 +18,7 @@ export default function page() {
    <StatsSection/>
    <WhyChooseUs/>
    <AreasWeServe/>
-   <Products/>
+  <Products city={"delhi"}/>
    <RackPricingSection/>
    <DelhiPromise/>
    <HowItWorksDelhi/>

@@ -124,7 +124,7 @@ export default function RackProductGuide() {
 
                         {/* LABEL */}
 
-                        <div className="mb-2 inline-flex items-center gap-4 rounded-full bg-[#fff0e6] px-5 py-2">
+                        <div className="mb-5 inline-flex items-center gap-4 rounded-full bg-[#fff0e6] px-5 py-2">
                             <FaBookOpen className="text-[29px] text-[#f36b0b]" />
 
                             <span className="text-xs md:text-sm font-extrabold tracking-wide text-[#102443]">
@@ -134,14 +134,14 @@ export default function RackProductGuide() {
 
                         {/* TITLE */}
 
-                        <h2 className="max-w-[1050px] text-lg font-extrabold leading-[1.08] tracking-tight text-[#102443] sm:text-4xl ">
+                        <h2 className="max-w-[1050px] text-2xl font-extrabold leading-[1.08] tracking-tight text-[#102443] sm:text-4xl ">
                             Which Rack for{" "}
                             <span className="text-[#f36b0b]">
                                 Which Product?
                             </span>
                         </h2>
 
-                        <p className="mt-3 text-sm font-medium text-[#64748b] sm:text-lg ">
+                        <p className="mt-5 md:mt-3 text-sm font-medium text-[#64748b] sm:text-lg ">
                             A quick guide to help you choose the right rack based on what you sell.
                         </p>
 
@@ -151,117 +151,134 @@ export default function RackProductGuide() {
                 </div>
 
                 {/* GUIDE TABLE */}
+<div className="w-full overflow-x-auto overscroll-x-contain rounded-[27px]">
 
-                <motion.div
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.1 }}
-                    transition={{ duration: 0.7 }}
-                    className="overflow-hidden rounded-[27px] bg-white shadow-[0_12px_30px_rgba(16,36,67,0.13)]"
-                >
+    <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.1 }}
+        transition={{ duration: 0.7 }}
+        className="min-w-[750px] overflow-hidden rounded-[27px] bg-white shadow-[0_12px_30px_rgba(16,36,67,0.13)]"
+    >
 
-                    {/* TABLE HEADER */}
+        {/* TABLE HEADER */}
 
-                    <div className="grid grid-cols-[1fr_1fr_1.4fr] items-center bg-gradient-to-r from-[#10233c] to-[#07182c] text-white">
+        <div className="grid grid-cols-[1fr_1fr_1.4fr] items-center bg-gradient-to-r from-[#10233c] to-[#07182c] text-white">
 
-                        {/* PRODUCT HEADER */}
+            {/* PRODUCT HEADER */}
 
-                        <div className="flex min-h-[76px] items-center gap-4 border-r border-white/30 px-5 sm:px-8 lg:px-12">
-                            <FaBoxOpen className="shrink-0 text-[18px] text-[28px] text-[#e7e8e9]" />
+            <div className="flex py-4  items-center gap-4 border-r border-white/30 px-5 sm:px-8 lg:px-12">
 
-                            <h3 className="text-sm font-extrabold sm:text-xl ">
-                                What you sell
-                            </h3>
-                        </div>
+                <FaBoxOpen className=" shrink-0 text-[28px] text-[#e7e8e9]" />
 
-                        {/* RACK HEADER */}
+                <h3 className="text-sm font-extrabold sm:text-xl">
+                    What you sell
+                </h3>
 
-                        <div className="flex min-h-[76px] items-center gap-4 border-r border-white/30 px-5 sm:px-8 lg:px-12">
-                            <FaLayerGroup className="shrink-0 text-[18px] text-[28px] text-[#e3e8ee]" />
+            </div>
 
-                            <h3 className="text-sm font-extrabold sm:text-xl ">
-                                Best rack
-                            </h3>
-                        </div>
+            {/* RACK HEADER */}
 
-                        {/* WHY HEADER */}
+            <div className="flex  items-center gap-4 border-r border-white/30 px-5 sm:px-8 lg:px-12">
 
-                        <div className="flex min-h-[76px] items-center gap-4 px-5 sm:px-8 lg:px-12">
-                            <FaAward className="shrink-0 text-[18px] text-[28px] text-[#ff9b00]" />
+                <FaLayerGroup className=" shrink-0 text-[28px] text-[#e3e8ee]" />
 
-                            <h3 className="text-sm font-extrabold sm:text-xl">
-                                Why
-                            </h3>
-                        </div>
+                <h3 className="text-sm font-extrabold sm:text-xl">
+                    Best rack
+                </h3>
 
-                    </div>
+            </div>
 
-                    {/* TABLE ROWS */}
+            {/* WHY HEADER */}
 
+            <div className="flex items-center gap-4 px-5 sm:px-8 lg:px-12">
+
+                <FaAward className=" shrink-0 text-[28px] text-[#ff9b00]" />
+
+                <h3 className="text-sm font-extrabold sm:text-xl">
+                    Why
+                </h3>
+
+            </div>
+
+        </div>
+
+        {/* TABLE ROWS */}
+
+        <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ staggerChildren: 0.08 }}
+        >
+
+            {products.map((product, index) => {
+
+                const Icon = product.icon;
+
+                return (
                     <motion.div
-                        initial="hidden"
-                        whileInView="visible"
-                        viewport={{ once: true, amount: 0.1 }}
-                        transition={{ staggerChildren: 0.08 }}
+                        key={product.name}
+                        variants={rowVariants}
+                        className={`grid grid-cols-[1fr_1fr_1.4fr] items-center transition-colors duration-300 hover:bg-[#ffeadc] ${
+                            index % 2 === 1
+                                ? "bg-[#fff2e9]"
+                                : "bg-white"
+                        }`}
                     >
 
-                        {products.map((product, index) => {
-                            const Icon = product.icon;
+                        {/* WHAT YOU SELL */}
 
-                            return (
-                                <motion.div
-                                    key={product.name}
-                                    variants={rowVariants}
-                                    className={`grid grid-cols-[1fr_1fr_1.4fr] items-center transition-colors duration-300 hover:bg-[#ffeadc] ${index % 2 === 1
-                                            ? "bg-[#fff2e9]"
-                                            : "bg-white"
-                                        }`}
-                                >
+                        <div className="flex  items-center gap-4 border-r border-[#e5e7eb] px-5 sm:px-8 lg:px-12">
 
-                                    {/* WHAT YOU SELL */}
+                            <div className="flex h-[53px] w-[58px] shrink-0 items-center justify-center rounded-xl">
 
-                                    <div className="flex min-h-[81px] items-center gap-4 border-r border-[#e5e7eb] px-5 sm:px-8 lg:px-12">
+                                <Icon className="text-[28px] text-[#102b49] drop-shadow-[1px_2px_0px_#ff9a32]" />
 
-                                        <div className="flex h-[53px] w-[58px] shrink-0 items-center justify-center rounded-xl">
-                                            <Icon className="text-[18px] text-[28px] text-[#102b49] drop-shadow-[1px_2px_0px_#ff9a32]" />
-                                        </div>
+                            </div>
 
-                                        <span className="text-sm font-extrabold leading-snug tracking-tight text-[#102443] sm:text-base ">
-                                            {product.name}
-                                        </span>
+                            <span className="text-sm font-extrabold leading-snug tracking-tight text-[#102443] sm:text-base">
+                                {product.name}
+                            </span>
 
-                                    </div>
+                        </div>
 
-                                    {/* BEST RACK */}
+                        {/* BEST RACK */}
 
-                                    <div className="flex min-h-[81px] items-center border-r border-[#e5e7eb] px-5 sm:px-8 lg:px-11">
+                        <div className="flex min-h-[81px] items-center border-r border-[#e5e7eb] px-5 sm:px-8 lg:px-11">
 
-                                        <span className="inline-flex rounded-full bg-[#fff0e6] px-4 py-3 text-sm font-extrabold leading-snug tracking-tight text-[#102443] sm:px-6 sm:text-base ">
-                                            {product.rack}
-                                        </span>
+                            <span className="inline-flex rounded-full bg-[#fff0e6] px-4 py-3 text-sm font-extrabold leading-snug tracking-tight text-[#102443] sm:px-6 sm:text-base">
+                                {product.rack}
+                            </span>
 
-                                    </div>
+                        </div>
 
-                                    {/* WHY */}
+                        {/* WHY */}
 
-                                    <div className="flex min-h-[81px] items-center gap-3 px-5 sm:gap-4 sm:px-8 lg:px-11">
+                        <div className="flex min-h-[81px] items-center gap-3 px-5 sm:gap-4 sm:px-8 lg:px-11">
 
-                                        <div className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-[#ff6900] text-white shadow-sm">
-                                            <FaCheck className="text-[15px]" />
-                                        </div>
+                            <div className="flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-[#ff6900] text-white shadow-sm">
 
-                                        <p className="text-sm font-medium leading-relaxed text-[#24354c] sm:text-base ">
-                                            {product.reason}
-                                        </p>
+                                <FaCheck className="text-[15px]" />
 
-                                    </div>
+                            </div>
 
-                                </motion.div>
-                            );
-                        })}
+                            <p className="text-sm font-medium leading-relaxed text-[#24354c] sm:text-base">
+                                {product.reason}
+                            </p>
+
+                        </div>
 
                     </motion.div>
-                </motion.div>
+                );
+
+            })}
+
+        </motion.div>
+
+    </motion.div>
+
+</div>
 
             </div>
         </section>

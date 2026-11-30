@@ -96,7 +96,7 @@ export default function NoidaTestimonials() {
   return (
     <section
       id="testimonials"
-      className="relative isolate overflow-hidden bg-[#102A43] py-10 text-white sm:py-12 lg:py-15"
+      className="relative isolate overflow-hidden bg-[#102A43] py-6 text-white sm:py-12 lg:py-15"
     >
       {/* Background decoration */}
 
@@ -129,7 +129,7 @@ export default function NoidaTestimonials() {
               </span>
             </div>
 
-            <h2 className="max-w-[680px] font-heading text-[clamp(2.8rem,5vw,5rem)] font-extrabold leading-[1] tracking-[-0.025em]">
+            <h2 className="max-w-[680px] font-heading text-[clamp(2.5rem,5vw,5rem)] font-extrabold leading-[1] tracking-[-0.025em]">
               Stories That
               <br />
 
@@ -140,7 +140,7 @@ export default function NoidaTestimonials() {
           </div>
 
           <div className="lg:pt-4">
-            <p className="max-w-[530px] text-base leading-[1.8] text-white/75 lg:text-lg">
+            <p className="max-w-[530px] text-base md:leading-[1.8] text-white/75 lg:text-lg">
               Discover how businesses across Noida are transforming
               their retail spaces with professionally designed
               supermarket racks, custom shelving and complete
@@ -165,7 +165,7 @@ export default function NoidaTestimonials() {
         {/* Animated Carousel */}
 
         <div
-          className="relative mt-8 h-[470px] sm:mt-12 sm:h-[540px] lg:mt-8 lg:h-[560px]"
+          className="relative mt-4 md:mt-8 h-[470px] sm:mt-12 sm:h-[540px] lg:mt-8 lg:h-[560px]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocusCapture={() => setPaused(true)}

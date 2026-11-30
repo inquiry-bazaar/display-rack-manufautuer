@@ -26,7 +26,7 @@ const getEnquiryUrl = (productName) => {
     return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`;
 };
 
-export default function Products() {
+export default function Products({city}) {
     const sectionRef = useRef(null);
     const prevRef = useRef(null);
     const nextRef = useRef(null);
@@ -97,7 +97,7 @@ export default function Products() {
 
     return (
         <section ref={sectionRef}
-            className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-16"
+            className="relative overflow-hidden bg-white py-6 sm:py-12 lg:py-16"
         >
             <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
 
@@ -115,8 +115,8 @@ export default function Products() {
                         </div>
 
                         {/* Title */}
-                        <h2 className="category-heading font-heading text-4xl font-extrabold leading-[1.1] tracking-[-0.04em] text-primary sm:text-5xl lg:text-6xl">
-                            Supermarket Racks Delhi Stores Buy Most{" "}
+                        <h2 className="category-heading font-heading text-2xl font-extrabold leading-[1.1] tracking-[-0.04em] text-primary sm:text-5xl lg:text-6xl">
+                            Supermarket Racks {city} Stores Buy Most{" "}
                             <span className="text-secondary">
                                 Buy Most.
                             </span>

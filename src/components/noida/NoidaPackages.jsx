@@ -137,7 +137,7 @@ const getPackageEnquiryUrl = (packageName) => {
 
 export default function NoidaPackages() {
   return (
-    <section className="relative isolate overflow-hidden bg-white px-4 py-16 sm:px-7  sm:py-12">
+    <section className="relative isolate overflow-hidden bg-white px-4 py-6 sm:px-7  sm:py-12">
 
       {/* BACKGROUND DECORATION */}
 
@@ -162,14 +162,14 @@ export default function NoidaPackages() {
             Noida Packages
           </div>
 
-          <h2 className="mt-2 text-xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl">
+          <h2 className="mt-2 text-2xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl">
             Supermarket Rack Packages for{" "}
             <span className="text-[#f36b0b]">
               Noida Shops
             </span>
           </h2>
 
-          <p className="mx-auto mt-3 max-w-[1250px] text-sm leading-relaxed text-[#53647b] sm:text-lg ">
+          <p className="mx-auto mt-3 max-w-[1250px] text-sm md:leading-relaxed text-[#53647b] sm:text-lg ">
             Pick the package closest to your shop. We adjust it to your exact
             size at the free site visit, and the price stays fixed once you approve.
           </p>
@@ -182,7 +182,7 @@ export default function NoidaPackages() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="mx-auto mt-7 grid max-w-[1200px] grid-cols-2 gap-4 rounded-[25px] bg-[#f8fafc] px-5 py-5 shadow-[0_8px_25px_rgba(16,36,67,0.06)] md:grid-cols-4 md:gap-0 md:px-8"
+          className="mx-auto mt-5 md:mt-7 grid max-w-[1200px] grid-cols-2 gap-3 rounded-[25px] bg-[#f8fafc] px-5 py-5 shadow-[0_8px_25px_rgba(16,36,67,0.06)] md:grid-cols-4 md:gap-0 md:px-8"
         >
           {benefits.map((item, index) => {
             const Icon = item.icon;
@@ -190,17 +190,17 @@ export default function NoidaPackages() {
             return (
               <div
                 key={item.title}
-                className={`flex items-center justify-center gap-3 ${
+                className={`flex items-center justify-center gap-2 md:gap-3 ${
                   index !== 0
                     ? "md:border-l md:border-[#d9e0e8] md:pl-5"
                     : ""
                 }`}
               >
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-[#f36b0b] shadow-sm">
-                  <Icon className="text-[27px]" />
+                  <Icon className="text-[25px] md:text-[27px]" />
                 </div>
 
-                <div className="text-sm font-extrabold leading-snug text-[#102443] sm:text-base">
+                <div className="text-xs font-bold leading-snug text-[#102443] sm:text-base">
                   {item.title}
                   <br />
                   {item.subtitle}
@@ -217,7 +217,7 @@ export default function NoidaPackages() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.08 }}
-          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4"
+          className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2  md:grid-cols-4"
         >
 
           {packages.map((pkg) => {
@@ -249,7 +249,7 @@ export default function NoidaPackages() {
 
                 {/* PACKAGE IMAGE */}
 
-                <div className="relative h-[190px] w-full overflow-hidden rounded-t-[22px] bg-[#f3f5f7] sm:h-[390px] ">
+                <div className="relative h-[390px] w-full overflow-hidden rounded-t-[22px] bg-[#f3f5f7] sm:h-[390px] ">
 
                   <Image
                     src={pkg.image}
@@ -274,7 +274,7 @@ export default function NoidaPackages() {
                     </div>
 
                     <div className="min-w-0">
-                      <h3 className="text-[19px] font-extrabold leading-tight tracking-tight text-[#102443] sm:text-[21px]">
+                      <h3 className="text-[17px] font-extrabold leading-tight tracking-tight text-[#102443] sm:text-[21px]">
                         {pkg.name}
                       </h3>
 
@@ -298,7 +298,7 @@ export default function NoidaPackages() {
 
                   {/* FEATURES */}
 
-                  <ul className="mt-4 flex-1 space-y-2.5">
+                  <ul className="mt-4 flex-1 space-y-1.5 md:space-y-2.5">
                     {pkg.features.map((feature, index) => (
                       <li
                         key={index}
@@ -317,7 +317,7 @@ export default function NoidaPackages() {
                     href={getPackageEnquiryUrl(pkg.name)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group/btn mt-7 flex min-h-[55px] w-full items-center justify-center gap-4 rounded-full border-[1.5px] px-4 py-3 text-sm font-extrabold transition-all duration-300 sm:text-base ${
+                    className={`group/btn mt-5 md:mt-7 flex min-h-[55px] w-full items-center justify-center gap-4 rounded-full border-[1.5px] px-4 py-3 text-sm font-extrabold transition-all duration-300 sm:text-base ${
                       pkg.featured
                         ? "border-[#ff6900] bg-[#ff6900] text-white hover:border-[#e95b00] hover:bg-[#e95b00]"
                         : "border-[#ff6900] bg-white text-[#102443] hover:bg-[#ff6900] hover:text-white"

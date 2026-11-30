@@ -114,7 +114,7 @@ export default function NoidaRackChecklist() {
 
           {/* HEADING */}
 
-          <h2 className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-4xl ">
+          <h2 className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-4xl ">
             Your 30-Day Rack Checklist for a{" "}
             <span className="text-[#f36b0b]">
               New Noida Shop
@@ -133,7 +133,7 @@ export default function NoidaRackChecklist() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-10"
         >
 
           {steps.map((step, index) => {
@@ -143,7 +143,7 @@ export default function NoidaRackChecklist() {
               <motion.div
                 key={step.id}
                 variants={cardVariants}
-                className="group relative min-w-0 pt-[155px] lg:pt-[165px]"
+                className="group relative min-w-0 pt-[155px] md:pt-[165px]"
               >
 
                 {/* CIRCULAR ILLUSTRATION */}
@@ -154,7 +154,7 @@ export default function NoidaRackChecklist() {
                     rotate: 3,
                   }}
                   transition={{ duration: 0.35 }}
-                  className="absolute left-1/2 top-0 z-10 flex h-[170px] w-[170px] md:h-[100px] md:w-[100px] -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-[#ff6900] bg-[#fff3e9] shadow-[inset_0_0_0_5px_white]"
+                  className="absolute left-1/2 top-0 z-10 flex h-[100px] w-[100px] md:h-[100px] md:w-[100px] -translate-x-1/2 items-center justify-center rounded-full border-[3px] border-[#ff6900] bg-[#fff3e9] shadow-[inset_0_0_0_5px_white]"
                 >
 
                   <div className="flex h-full w-full items-center justify-center rounded-full bg-gradient-to-br from-[#fff5ed] to-[#ffe9d9]">
@@ -173,7 +173,7 @@ export default function NoidaRackChecklist() {
 
                 {/* TIMELINE DATE PILL */}
 
-                <div className="absolute left-1/2 top-[155px] z-20 w-[92%] -translate-x-1/2 lg:top-[115px] lg:w-[75%]">
+                <div className="absolute left-1/2 top-[105px] z-20 w-[92%] -translate-x-1/2 lg:top-[115px] lg:w-[75%]">
 
                   <div className="relative flex h-[57px] items-center overflow-hidden rounded-full bg-gradient-to-r from-[#ff6900] via-[#f36b0b] to-[#071f3b] shadow-[0_7px_18px_rgba(243,107,11,0.15)]">
 
@@ -186,11 +186,11 @@ export default function NoidaRackChecklist() {
                     {/* DAYS */}
 
                     <div className="flex flex-1 items-center justify-center gap-2 pr-2 text-white">
-                      <span className="text-[13px] md:text-base font-extrabold leading-none tracking-tight">
+                      <span className="text-[17px] md:text-base font-extrabold leading-none tracking-tight">
                         {step.days}
                       </span>
 
-                      <span className="whitespace-nowrap text-[14px]  font-extrabold sm:text-[15px]">
+                      <span className="whitespace-nowrap text-[17px]  font-extrabold sm:text-[15px]">
                         Days Before
                       </span>
                     </div>

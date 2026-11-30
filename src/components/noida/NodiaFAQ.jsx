@@ -73,7 +73,7 @@ function FAQItem({ item, index, isOpen, onToggle }) {
                 aria-expanded={isOpen}
                 aria-controls={`faq-answer-${index}`}
                 id={`faq-question-${index}`}
-                className="flex w-full items-center gap-4 py-6 text-left sm:gap-6 sm:py-7"
+                className="flex w-full items-center gap-4 py-4 text-left sm:gap-6 sm:py-7"
             >
                 {/* Question number */}
                 <span
@@ -121,7 +121,7 @@ function FAQItem({ item, index, isOpen, onToggle }) {
                 }}
             >
                 <div className="min-h-0 overflow-hidden">
-                    <p className="max-w-[650px] pb-7 pl-8 text-sm leading-[1.9] text-muted sm:pl-11 sm:text-base">
+                    <p className="max-w-[650px] pb-7 pl-8 text-sm md:leading-[1.9] text-muted sm:pl-11 sm:text-base">
                         {item.answer}
                     </p>
                 </div>
@@ -193,7 +193,7 @@ export default function NodiaFAQ() {
         <section
             ref={sectionRef}
             id="faq"
-            className="relative overflow-hiddn bg-white py-10 sm:py-12 lg:py-15"
+            className="relative overflow-hiddn bg-white py-6 sm:py-12 lg:py-15"
         >
             {/* Subtle background accents */}
             {/* <div className="pointer-events-none absolute -left-40 top-1/3 h-[450px] w-[450px] rounded-full bg-secondary/5 blur-[120px]" /> */}
@@ -201,7 +201,7 @@ export default function NodiaFAQ() {
             {/* <div className="pointer-events-none absolute -right-40 bottom-0 h-[400px] w-[400px] rounded-full bg-primary/5 blur-[120px]" /> */}
 
             <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-                <div className="grid items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                <div className="grid items-start gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
                     {/* LEFT SIDE */}
                     <div data-faq-heading className="lg:sticky lg:top-32">
                         {/* Eyebrow */}
@@ -214,7 +214,7 @@ export default function NodiaFAQ() {
                         </div>
 
                         {/* Heading */}
-                        <h2 className="max-w-[600px] font-heading text-[clamp(2.7rem,5vw,5.5rem)] font-extrabold leading-[1.07] tracking-[-0.055em] text-primary">
+                        <h2 className="max-w-[600px] font-heading text-[clamp(2.5rem,5vw,5.5rem)] font-extrabold leading-[1.07] tracking-[-0.055em] text-primary">
                             Questions?
                             <br />
                             <span className="text-secondary">
@@ -224,7 +224,7 @@ export default function NodiaFAQ() {
                             Answers.
                         </h2>
 
-                        <p className="mt-7 max-w-[450px] text-base leading-6 text-muted">
+                        <p className="mt-4 md:mt-7 max-w-[450px] text-base md:leading-6 text-muted">
                             Find answers to common questions about our
                             supermarket display racks, custom shelving
                             solutions, manufacturing, and project requirements.
