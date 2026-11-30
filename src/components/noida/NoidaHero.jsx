@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import axios from "axios";
+import categories from "@/utils/data";
 import {
   FaMapMarkerAlt,
   FaTag,
@@ -12,7 +14,6 @@ import {
   FaStore,
   FaArrowRight,
 } from "react-icons/fa";
-import { FaWhatsapp } from "react-icons/fa6";
 import InquiryPopup from "../layout/InquiryPopup";
 
 const features = [
@@ -33,54 +34,119 @@ const features = [
   },
 ];
 
-const shopTypes = [
-  "Society kirana / grocery",
-  "Mini supermarket",
-  "Full supermarket",
-  "Pharmacy / medical store",
-  "Mobile accessories shop",
-  "Other retail shop",
-];
+const initialForm = {
+  name: "",
+  email: "",
+  mobile: "",
+  sector: "",
+  openingDate: "",
+  shopType: "",
+};
+
+const WHATSAPP_NUMBER = "918587901795";
 
 export default function NoidaHero() {
-  const [form, setForm] = useState({
-    name: "",
-    mobile: "",
-    sector: "",
-    openingDate: "",
-    shopType: "Society kirana / grocery",
+  const [form, setForm] = useState(initialForm);
+  const [openPopup, setOpenPopup] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState({
+    type: "",
+    message: "",
   });
-     const [openPopup, setOpenPopup] = useState(false);
-
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setForm((previousForm) => ({
+      ...previousForm,
+      [name]: value,
+    }));
+    setSubmissionStatus({ type: "", message: "" });
+    setWhatsappUrl("");
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
-    const message = `Hello Arya Insulation,
+    const submittedForm = {
+      ...form,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      mobile: form.mobile.trim(),
+      sector: form.sector.trim(),
+    };
+
+    setIsSubmitting(true);
+    setSubmissionStatus({
+      type: "info",
+      message: "Submitting your enquiry...",
+    });
+    setWhatsappUrl("");
+
+    try {
+      const payload = {
+        platform: `${window.location.hostname}${window.location.pathname}`,
+        supplierToken: "6a29506d0dd27bd1398dd5f8",
+        platformEmail: "aryaindustry36@gmail.com",
+        name: submittedForm.name,
+        phone: submittedForm.mobile,
+        email: submittedForm.email || "NA",
+        place: submittedForm.sector,
+        product: submittedForm.shopType,
+        message: `Planned Opening: ${submittedForm.openingDate}`,
+      };
+
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        payload,
+        { timeout: 15000 }
+      );
+
+      if (!data?.success) {
+        throw new Error(
+          typeof data?.message === "string"
+            ? data.message
+            : "Unable to submit your enquiry."
+        );
+      }
+
+      const whatsappMessage = `Hello Arya Insulation Private Limited,
 
 I want a supermarket rack package.
 
-Name: ${form.name}
-Mobile: ${form.mobile}
-Sector / Society: ${form.sector}
-Planned Opening: ${form.openingDate}
-Type of Shop: ${form.shopType}
+Name: ${submittedForm.name}
+Email: ${submittedForm.email || "Not provided"}
+Mobile: ${submittedForm.mobile}
+Sector / Society: ${submittedForm.sector}
+Planned Opening: ${submittedForm.openingDate}
+Type of Shop: ${submittedForm.shopType}
 
 Please share the package price.`;
-
-    const whatsappNumber = "91XXXXXXXXXX";
-
-    window.open(
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-      "_blank"
-    );
+      setWhatsappUrl(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          whatsappMessage
+        )}`
+      );
+      setForm(initialForm);
+      setSubmissionStatus({
+        type: "success",
+        message:
+          "Your enquiry has been submitted successfully! Click below to share your details on WhatsApp.",
+      });
+    } catch (error) {
+      console.error("Enquiry submission failed:", error);
+      const responseMessage = error.response?.data?.message;
+      setSubmissionStatus({
+        type: "error",
+        message:
+          (typeof responseMessage === "string" && responseMessage) ||
+          error.message ||
+          "Unable to submit your enquiry. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -267,35 +333,68 @@ Please share the package price.`;
 
             {/* NAME */}
 
+               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
+              <label
+                htmlFor="noida-name"
+                className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold "
+              >
                 Name
               </label>
 
               <input
+                id="noida-name"
                 type="text"
                 name="name"
                 value={form.name}
                 onChange={handleChange}
-                placeholder=""
+                placeholder="Enter your full name"
                 required
                 className="py-2 w-full rounded-[14px] border-[1.5px] border-[#d4d7dc] bg-white px-4 text-base outline-none transition-all focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/10"
               />
             </div>
 
+            {/* EMAIL */}
+
+            <div>
+              <label
+                htmlFor="noida-email"
+                className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold"
+              >
+                Email address
+              </label>
+
+              <input
+                id="noida-email"
+                type="email"
+                name="email"
+                value={form.email}
+                onChange={handleChange}
+                placeholder="Enter your email address"
+                autoComplete="email"
+                className="py-2 w-full rounded-[14px] border-[1.5px] border-[#d4d7dc] bg-white px-4 text-base outline-none transition-all focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/10"
+              />
+            </div>
+
+            </div>
+
             {/* MOBILE */}
 
             <div>
-              <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
+              <label
+                htmlFor="noida-mobile"
+                className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold "
+              >
                 Mobile / WhatsApp number
               </label>
 
               <input
+                id="noida-mobile"
                 type="tel"
                 name="mobile"
                 value={form.mobile}
                 onChange={handleChange}
-                placeholder=""
+                placeholder="Enter your mobile / WhatsApp number"
                 pattern="[0-9+\-\s]{10,15}"
                 required
                 className="py-2 w-full rounded-[14px] border-[1.5px] border-[#d4d7dc] bg-white px-4 text-base outline-none transition-all focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/10"
@@ -307,26 +406,35 @@ Please share the package price.`;
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
               <div>
-               <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
+                <label
+                  htmlFor="noida-sector"
+                  className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold "
+                >
                   Sector / Society
                 </label>
 
                 <input
+                  id="noida-sector"
                   type="text"
                   name="sector"
                   value={form.sector}
                   onChange={handleChange}
+                  placeholder="e.g. Sector 62, Noida"
                   required
                   className="py-2 w-full min-w-0 rounded-[14px] border-[1.5px] border-[#d4d7dc] bg-white px-3 text-base outline-none transition-all focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/10"
                 />
               </div>
 
               <div>
-                <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
+                <label
+                  htmlFor="noida-opening-date"
+                  className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold "
+                >
                   Planned opening
                 </label>
 
                 <input
+                  id="noida-opening-date"
                   type="date"
                   name="openingDate"
                   value={form.openingDate}
@@ -341,33 +449,68 @@ Please share the package price.`;
             {/* SHOP TYPE */}
 
             <div>
-             <label className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold ">
-                Type of shop
+              <label
+                htmlFor="noida-shop-type"
+                className="mb-1 md:mb-2 block text-[17px] sm:text-sm font-bold "
+              >
+                Type of store
               </label>
 
               <select
+                id="noida-shop-type"
                 name="shopType"
                 value={form.shopType}
                 onChange={handleChange}
+                required
                 className="py-3 w-full appearance-auto rounded-[14px] border-[1.5px] border-[#d4d7dc] bg-white px-4 text-base outline-none transition-all focus:border-[#ff6900] focus:ring-2 focus:ring-[#ff6900]/10"
               >
-                {shopTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
+                <option value="" disabled>
+                  Select a store category
+                </option>
+                {categories.map((category) => (
+                  <option key={category.slug} value={category.name}>
+                    {category.name}
                   </option>
                 ))}
               </select>
             </div>
 
+            {submissionStatus.message && (
+              <p
+                role="status"
+                aria-live="polite"
+                className={`rounded-lg px-3 py-3 text-sm font-medium ${
+                  submissionStatus.type === "success"
+                    ? "bg-green-50 text-green-700"
+                    : submissionStatus.type === "error"
+                      ? "bg-red-50 text-red-600"
+                      : "bg-slate-100 text-slate-700"
+                }`}
+              >
+                {submissionStatus.message}{" "}
+                {whatsappUrl && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-bold underline"
+                  >
+                    Open WhatsApp
+                  </a>
+                )}
+              </p>
+            )}
+
             {/* SUBMIT BUTTON */}
 
             <motion.button
               type="submit"
+              disabled={isSubmitting}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className="mt-3 flex py-2 w-full items-center justify-center gap-3 rounded-[18px] bg-[#ff6900] px-5 text-lg font-extrabold text-white shadow-[0_8px_20px_rgba(255,105,0,0.15)] transition-colors hover:bg-[#ff7b12] sm:text-xl"
+              className="mt-3 flex py-2 w-full items-center justify-center gap-3 rounded-[18px] bg-[#ff6900] px-5 text-lg font-extrabold text-white shadow-[0_8px_20px_rgba(255,105,0,0.15)] transition-colors hover:bg-[#ff7b12] disabled:cursor-not-allowed disabled:opacity-60 sm:text-xl"
             >
-              Get My Package Price
+              {isSubmitting ? "Submitting..." : "Get My Package Price"}
 
               <FaArrowRight className="text-xl" />
 

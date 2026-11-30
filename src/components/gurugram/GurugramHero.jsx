@@ -3,6 +3,8 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import axios from "axios";
+import categories from "@/utils/data";
 import {
   MapPin,
   Store,
@@ -12,11 +14,9 @@ import {
   Star,
   MessageCircle,
   ArrowRight,
-  CalendarDays,
-  CheckCircle2,
 } from "lucide-react";
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+const WHATSAPP_NUMBER = "918587901795";
 
 const benefits = [
   {
@@ -43,6 +43,7 @@ const benefits = [
 
 const initialForm = {
   name: "",
+  email: "",
   phone: "",
   area: "",
   size: "",
@@ -51,6 +52,12 @@ const initialForm = {
 
 export default function GurugramHero() {
   const [form, setForm] = useState(initialForm);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState({
+    type: "",
+    message: "",
+  });
+  const [whatsappUrl, setWhatsappUrl] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -59,34 +66,105 @@ export default function GurugramHero() {
       ...prev,
       [name]: value,
     }));
+    setSubmissionStatus({ type: "", message: "" });
+    setWhatsappUrl("");
   };
 
-  const handleSubmit = (e) => {
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const message = `Hello Arya Insulation Private Limited,
+    if (isSubmitting) return;
+
+    const submittedForm = {
+      ...form,
+      name: form.name.trim(),
+      email: form.email.trim(),
+      phone: form.phone.trim(),
+      area: form.area.trim(),
+      size: form.size.trim(),
+    };
+
+    setIsSubmitting(true);
+    setSubmissionStatus({
+      type: "info",
+      message: "Submitting your enquiry...",
+    });
+    setWhatsappUrl("");
+
+    try {
+      const payload = {
+        platform: `${window.location.hostname}${window.location.pathname}`,
+        supplierToken: "6a29506d0dd27bd1398dd5f8",
+        platformEmail: "aryaindustry36@gmail.com",
+        name: submittedForm.name,
+        phone: submittedForm.phone,
+        email: submittedForm.email || "NA",
+        place: submittedForm.area,
+        product: submittedForm.storeType,
+        message: `Store Size: ${submittedForm.size || "Not specified"
+          } sq ft`,
+      };
+
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        payload,
+        { timeout: 15000 }
+      );
+
+      if (!data?.success) {
+        throw new Error(
+          typeof data?.message === "string"
+            ? data.message
+            : "Unable to submit your enquiry."
+        );
+      }
+
+      const whatsappMessage = `Hello Arya Insulation Private Limited,
 
 I want a supermarket rack quotation for my Gurugram store.
 
-Name: ${form.name}
-Mobile: ${form.phone}
-Sector / Area: ${form.area}
-Store Size: ${form.size || "Not specified"}
-Store Type: ${form.storeType}
+Name: ${submittedForm.name}
+Email: ${submittedForm.email || "Not provided"}
+Mobile: ${submittedForm.phone}
+Sector / Area: ${submittedForm.area}
+Store Size: ${submittedForm.size || "Not specified"} sq ft
+Store Type: ${submittedForm.storeType}
 
 Please arrange a free site visit and share the rack layout and quotation.`;
 
-    if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
-      alert("Please configure your actual WhatsApp number in GurugramHero.jsx.");
-      return;
-    }
+      const messageUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+        whatsappMessage
+      )}`;
 
-    window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
+      setWhatsappUrl(messageUrl);
+
+      setSubmissionStatus({
+        type: "success",
+        message:
+          "Your enquiry has been submitted successfully! Click below to share your details on WhatsApp.",
+      });
+
+      setForm(initialForm);
+
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+
+      const responseMessage = error.response?.data?.message;
+
+      setSubmissionStatus({
+        type: "error",
+        message:
+          (typeof responseMessage === "string" && responseMessage) ||
+          error.message ||
+          "Unable to submit your enquiry. Please try again.",
+      });
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
 
   return (
     <section
@@ -126,7 +204,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-md sm:px-5 sm:py-3"
           >
             <MapPin
-             
+
               className="shrink-0 text-2xl fill-[#FF8700] text-[#FF8700]"
             />
 
@@ -196,15 +274,14 @@ Please arrange a free site visit and share the rack layout and quotation.`;
               return (
                 <div
                   key={item.title}
-                  className={`flex flex-col items-center px-2 text-center sm:px-3 lg:px-4 ${
-                    index !== 0
+                  className={`flex flex-col items-center px-2 text-center sm:px-3 lg:px-4 ${index !== 0
                       ? "sm:border-l sm:border-white/25"
                       : ""
-                  }`}
+                    }`}
                 >
                   <div className="mb-3 flex h-[50px] w-[50px] md:h-[76px] md:w-[76px] items-center justify-center rounded-[19px] border border-white/20 bg-white/[0.07] backdrop-blur-sm">
                     <Icon
-                      
+
                       strokeWidth={2.3}
                       className="text-[#FF8700] size-10 "
                     />
@@ -304,25 +381,50 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
             {/* NAME */}
 
-            <div>
-              <label
-                htmlFor="hero-name"
-                className="mb-2 block text-sm font-bold text-[#10213E]"
-              >
-                Name <span className="text-red-500">*</span>
-              </label>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 
-              <input
-                id="hero-name"
-                name="name"
-                type="text"
-                placeholder="Your name"
-                value={form.name}
-                onChange={handleChange}
-                required
-                autoComplete="name"
-                className="h-[47px] w-full rounded-[13px] border border-[#CBD5E1] bg-white px-4 text-sm text-[#10213E] outline-none transition-all placeholder:text-gray-500 focus:border-[#FF7900] focus:ring-2 focus:ring-[#FF7900]/15"
-              />
+              <div>
+                <label
+                  htmlFor="hero-name"
+                  className="mb-2 block text-sm font-bold text-[#10213E]"
+                >
+                  Name <span className="text-red-500">*</span>
+                </label>
+
+                <input
+                  id="hero-name"
+                  name="name"
+                  type="text"
+                  placeholder="Your name"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                  autoComplete="name"
+                  className="h-[47px] w-full rounded-[13px] border border-[#CBD5E1] bg-white px-4 text-sm text-[#10213E] outline-none transition-all placeholder:text-gray-500 focus:border-[#FF7900] focus:ring-2 focus:ring-[#FF7900]/15"
+                />
+              </div>
+
+              {/* EMAIL */}
+
+              <div>
+                <label
+                  htmlFor="hero-email"
+                  className="mb-2 block text-sm font-bold text-[#10213E]"
+                >
+                  Email address
+                </label>
+
+                <input
+                  id="hero-email"
+                  name="email"
+                  type="email"
+                  placeholder="Your email address"
+                  value={form.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  className="h-[47px] w-full rounded-[13px] border border-[#CBD5E1] bg-white px-4 text-sm text-[#10213E] outline-none transition-all placeholder:text-gray-500 focus:border-[#FF7900] focus:ring-2 focus:ring-[#FF7900]/15"
+                />
+              </div>
             </div>
 
             {/* MOBILE */}
@@ -416,49 +518,57 @@ Please arrange a free site visit and share the rack layout and quotation.`;
                 required
                 className="h-[48px] w-full rounded-[13px] border border-[#CBD5E1] bg-white px-4 text-sm text-[#10213E] outline-none transition-all focus:border-[#FF7900] focus:ring-2 focus:ring-[#FF7900]/15"
               >
-                <option value="">Select store type</option>
-                <option value="Society Kirana / Grocery">
-                  Society kirana / grocery
-                </option>
-                <option value="Supermarket">
-                  Supermarket
-                </option>
-                <option value="Quick Commerce Dark Store">
-                  Quick-commerce dark store
-                </option>
-                <option value="Premium / Gourmet Store">
-                  Premium / gourmet store
-                </option>
-                <option value="Medical / Pharmacy">
-                  Medical / pharmacy
-                </option>
-                <option value="Mobile / Electronics">
-                  Mobile / electronics
-                </option>
-                <option value="Other">
-                  Other
-                </option>
+                <option value="" disabled>Select a store category</option>
+                {categories.map((category) => (
+                  <option key={category.slug} value={category.name}>
+                    {category.name}
+                  </option>
+                ))}
               </select>
             </div>
 
             {/* SUBMIT BUTTON */}
 
+
             <button
               type="submit"
-              className="group flex  w-full items-center justify-center gap-3 rounded-[15px] bg-gradient-to-r from-[#FF6500] to-[#FF7900] px-4 py-3 text-center text-sm font-extrabold text-white shadow-lg shadow-orange-500/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/25 sm:text-xl"
+              disabled={isSubmitting}
+              className="group flex w-full items-center justify-center gap-3 rounded-[15px] bg-gradient-to-r from-[#FF6500] to-[#FF7900] px-4 py-3 text-center text-sm font-extrabold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 sm:text-xl"
             >
-              <MessageCircle
-                size={32}
-                className="shrink-0"
-              />
+              <MessageCircle size={25} />
 
-              Get My Free Layout & Quote
+              {isSubmitting
+                ? "Submitting Your Enquiry..."
+                : "Get My Free Layout & Quote"}
 
-              <ArrowRight
-                size={24}
-                className="shrink-0 transition-transform duration-300 group-hover:translate-x-2"
-              />
+              {!isSubmitting && <ArrowRight size={24} />}
             </button>
+
+
+            {submissionStatus.message && (
+              <p
+                role="status"
+                aria-live="polite"
+                className={`text-center text-sm font-semibold ${submissionStatus.type === "error"
+                    ? "text-red-600"
+                    : submissionStatus.type === "success"
+                      ? "text-green-700"
+                      : "text-[#10213E]"
+                  }`}
+              >
+                {submissionStatus.message}{" "}
+                {whatsappUrl && !isSubmitting && (
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline"
+                  >
+                    Open WhatsApp
+                  </a>
+                )}
+              </p>
+            )}
 
             {/* PRIVACY NOTE */}
 

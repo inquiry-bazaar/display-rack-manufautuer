@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import axios from "axios";
 import {
   MapPin,
   Check,
@@ -51,10 +52,13 @@ const fadeUp = {
 const inputClass =
   "h-[50px] w-full rounded-lg border border-[#DCE2E9] bg-[#F8FAFC] px-4 text-[14px] text-[#172337] placeholder:text-[#9AA3AF] outline-none transition-all duration-200 hover:border-[#AEB9C8] focus:border-[#F58220] focus:bg-white focus:ring-[3px] focus:ring-[#F58220]/15";
 
-export default function DelhiHero({ onSubmitLead }) {
+const WHATSAPP_NUMBER = "918587901795";
+
+export default function DelhiHero() {
   const reduceMotion = useReducedMotion();
 
   const [submitting, setSubmitting] = useState(false);
+  const [whatsappUrl, setWhatsappUrl] = useState("");
   const [formStatus, setFormStatus] = useState({
     type: "",
     message: "",
@@ -70,38 +74,87 @@ export default function DelhiHero({ onSubmitLead }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
-    const form = e.currentTarget;
-
-    if (!onSubmitLead) {
-      setFormStatus({
-        type: "error",
-        message: "Enquiry form is not connected yet.",
-      });
-      return;
-    }
-
-    const formData = new FormData(form);
-    const data = Object.fromEntries(formData.entries());
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+    const submittedForm = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      phone: String(formData.get("phone") || "").trim(),
+      area: String(formData.get("area") || "").trim(),
+      shopSize: String(formData.get("shopSize") || "").trim(),
+      storeType: String(formData.get("storeType") || "").trim(),
+    };
 
     try {
       setSubmitting(true);
       setFormStatus({ type: "", message: "" });
+      setWhatsappUrl("");
 
-      await onSubmitLead(data);
+      const payload = {
+        platform: `${window.location.hostname}${window.location.pathname}`,
+        supplierToken: "6a29506d0dd27bd1398dd5f8",
+        platformEmail: "aryaindustry36@gmail.com",
+        name: submittedForm.name,
+        phone: submittedForm.phone,
+        email: submittedForm.email || "NA",
+        place: submittedForm.area,
+        product: submittedForm.storeType,
+        message: `Store Size: ${
+          submittedForm.shopSize || "Not specified"
+        } sq ft`,
+      };
 
-      form.reset();
+      const { data } = await axios.post(
+        "https://brandbnalo.com/api/form/add",
+        payload,
+        { timeout: 15000 }
+      );
+
+      if (!data?.success) {
+        throw new Error(
+          typeof data?.message === "string"
+            ? data.message
+            : "Unable to submit your enquiry."
+        );
+      }
+
+      const whatsappMessage = `Hello Arya Insulation Private Limited,
+
+I want a supermarket rack quotation for my Delhi store.
+
+Name: ${submittedForm.name}
+Email: ${submittedForm.email || "Not provided"}
+Mobile: ${submittedForm.phone}
+Area: ${submittedForm.area}
+Store Size: ${submittedForm.shopSize || "Not specified"} sq ft
+Store Type: ${submittedForm.storeType}
+
+Please arrange a free site visit and share the rack layout and quotation.`;
+      setWhatsappUrl(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          whatsappMessage
+        )}`
+      );
+
+      formElement.reset();
 
       setFormStatus({
         type: "success",
-        message: "Thank you! Your enquiry has been submitted successfully.",
+        message:
+          "Your enquiry has been submitted successfully! Click below to share your details on WhatsApp.",
       });
     } catch (error) {
       console.error("Enquiry submission failed:", error);
+      const responseMessage = error.response?.data?.message;
 
       setFormStatus({
         type: "error",
-        message: "Something went wrong. Please try again.",
+        message:
+          (typeof responseMessage === "string" && responseMessage) ||
+          error.message ||
+          "Unable to submit your enquiry. Please try again.",
       });
     } finally {
       setSubmitting(false);
@@ -315,6 +368,8 @@ export default function DelhiHero({ onSubmitLead }) {
               >
 
                 {/* Name */}
+
+                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="delhi-name"
@@ -332,6 +387,26 @@ export default function DelhiHero({ onSubmitLead }) {
                     required
                     className={inputClass}
                   />
+                </div>
+
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="delhi-email"
+                    className="mb-2 block text-[13px] font-bold text-[#263447]"
+                  >
+                    Email Address
+                  </label>
+
+                  <input
+                    id="delhi-email"
+                    name="email"
+                    type="email"
+                    placeholder="Enter your email address"
+                    autoComplete="email"
+                    className={inputClass}
+                  />
+                </div>
                 </div>
 
                 {/* Phone */}
@@ -449,6 +524,19 @@ export default function DelhiHero({ onSubmitLead }) {
                     }`}
                   >
                     {formStatus.message}
+                    {whatsappUrl && (
+                      <>
+                        {" "}
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-2 inline-block font-bold text-[#F58220] underline"
+                        >
+                          Open WhatsApp
+                        </a>
+                      </>
+                    )}
                   </div>
                 )}
 
