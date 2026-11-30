@@ -226,7 +226,7 @@ export default function HowItWorksDelhi() {
 
           <motion.h2
             variants={cardAnimation}
-            className="mt-5 text-3xl font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-4xl "
+            className="mt-5 text-2xl font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-4xl "
           >
             From Enquiry to{" "}
             <span className="text-[#f36b0b]">
@@ -236,7 +236,7 @@ export default function HowItWorksDelhi() {
 
           <motion.p
             variants={cardAnimation}
-            className="mt-5 text-base leading-relaxed text-[#53647b] sm:text-base"
+            className="mt-5 text-base md:leading-relaxed text-[#53647b] sm:text-base"
           >
             A simple, transparent process to get your supermarket racks
             installed and ready for business.
@@ -261,7 +261,7 @@ export default function HowItWorksDelhi() {
               <motion.div
                 whileHover={{ y: -8 }}
                 transition={{ duration: 0.3 }}
-                className="relative flex h-full min-h-[400px] flex-col overflow-hidden rounded-[30px] border border-[#e9e9e9] bg-white p-5 shadow-[0_9px_22px_rgba(0,0,0,0.07)] transition-shadow duration-300 hover:shadow-[0_18px_35px_rgba(0,0,0,0.12)] sm:p-5"
+                className="relative flex h-full md:min-h-[400px] flex-col overflow-hidden rounded-[30px] border border-[#e9e9e9] bg-white p-5 shadow-[0_9px_22px_rgba(0,0,0,0.07)] transition-shadow duration-300 hover:shadow-[0_18px_35px_rgba(0,0,0,0.12)] sm:p-5"
               >
 
                 {/* DAY LABEL */}
@@ -283,7 +283,7 @@ export default function HowItWorksDelhi() {
                 {/* CONTENT */}
 
                 <div className="mt-3">
-                  <h3 className="text-[12px] font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-[20px]">
+                  <h3 className="text-[15px] font-extrabold leading-tight tracking-tight text-[#102b49] sm:text-[20px]">
                     {step.title}
                   </h3>
 
@@ -295,7 +295,7 @@ export default function HowItWorksDelhi() {
                       duration: 0.7,
                       delay: 0.3 + index * 0.1,
                     }}
-                    className="my-4 h-[5px] rounded-full bg-[#ff6900]"
+                    className="my-2 md:my-4 h-[5px] rounded-full bg-[#ff6900]"
                   />
 
                   <p className="text-[16px]  text-[#465970] sm:text-[15px]">

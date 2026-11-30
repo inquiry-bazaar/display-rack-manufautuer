@@ -109,7 +109,7 @@ export default function DelhiProjects() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.7 }}
-          className="mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-center"
+          className="mb-5 md:mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-center"
         >
 
           <div>
@@ -125,7 +125,7 @@ export default function DelhiProjects() {
 
             {/* HEADING */}
 
-            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl ">
+            <h2 className="text-2xl font-extrabold leading-tight tracking-tight text-[#102443] sm:text-4xl ">
               Recent Supermarket Rack{" "}
               <span className="text-[#f36b0b]">
                 Projects in Delhi

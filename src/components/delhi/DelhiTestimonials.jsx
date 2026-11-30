@@ -89,7 +89,7 @@ export default function DelhiTestimonials() {
     return (
         <section
             id="testimonials"
-            className="relative isolate overflow-hidden bg-[#102A43] py-10 text-white sm:py-12 lg:py-15"
+            className="relative isolate overflow-hidden bg-[#102A43] py-6 text-white sm:py-12 lg:py-15"
         >
             {/* Background decoration */}
             <div
@@ -108,7 +108,7 @@ export default function DelhiTestimonials() {
 
             <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
                 {/* Top heading layout */}
-                <div className="grid items-start gap-8 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
+                <div className="grid items-start gap-5 lg:grid-cols-[1fr_0.85fr] lg:gap-20">
                     <div>
                         <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2">
                             <span className="h-2 w-2 rounded-full bg-secondary" />
@@ -117,7 +117,7 @@ export default function DelhiTestimonials() {
                             </span>
                         </div>
 
-                        <h2 className="max-w-[680px] font-heading text-[clamp(2.8rem,5vw,5rem)] font-extrabold leading-[1] tracking-[-0.025em]">
+                        <h2 className="max-w-[680px] font-heading text-[clamp(2.5rem,5vw,5rem)] font-extrabold leading-[1] tracking-[-0.025em]">
                             Stories That
                             <br />
                             <span className="text-secondary">
@@ -127,7 +127,7 @@ export default function DelhiTestimonials() {
                     </div>
 
                     <div className="lg:pt-4">
-                        <p className="max-w-[530px] text-base leading-[1.8] text-white/75 lg:text-lg">
+                        <p className="max-w-[530px] text-base md:leading-[1.8] text-white/75 lg:text-lg">
                             Every retail space has a story. Discover how
                             thoughtful display rack solutions help businesses
                             create organized, functional, and beautiful stores.
@@ -150,7 +150,7 @@ export default function DelhiTestimonials() {
 
                 {/* Animated card stage */}
                 <div
-                    className="relative mt-8 h-[470px] sm:mt-12 sm:h-[540px] lg:mt-8 lg:h-[560px]"
+                    className="relative mt-o h-[470px] sm:mt-12 sm:h-[540px] lg:mt-8 lg:h-[560px]"
                     onMouseEnter={() => setPaused(true)}
                     onMouseLeave={() => setPaused(false)}
                     onFocusCapture={() => setPaused(true)}

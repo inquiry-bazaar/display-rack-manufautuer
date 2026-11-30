@@ -78,7 +78,7 @@ export default function AreasWeServe() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.7 }}
-                    className="mb-10 md:mb-14"
+                    className="mb-5 md:mb-14"
                 >
                     <div className="mb-4 inline-flex items-center gap-3 rounded-full bg-[#fff4e9] px-5 py-3 text-sm font-extrabold text-[#0a2340] md:px-7 md:text-xl">
                         <MapPin
@@ -89,14 +89,14 @@ export default function AreasWeServe() {
                         Areas We Serve
                     </div>
 
-                    <h2 className="mb-3 text-[29px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl ">
+                    <h2 className="mb-3 text-[26px] font-extrabold leading-tight tracking-tight text-white sm:text-4xl ">
                         Supermarket Racks Delivered{" "}
                         <span className="text-[#ff790d]">
                             Across Delhi
                         </span>
                     </h2>
 
-                    <p className="max-w-5xl text-sm leading-relaxed text-slate-100 sm:text-base lg:text-[21px]">
+                    <p className="max-w-5xl text-sm md:leading-relaxed text-slate-100 sm:text-base lg:text-[21px]">
                         Our fitters cover every zone of Delhi. Delivery times are
                         counted from the day you approve the layout.
                     </p>
@@ -129,7 +129,7 @@ export default function AreasWeServe() {
                                         y: isActive ? -5 : 0,
                                     }}
                                     whileHover={{ y: -7 }}
-                                    className={`relative flex min-h-[325px] cursor-pointer flex-col rounded-[32px] border-2 p-6 pt-7 shadow-xl transition-colors duration-300 ${isActive
+                                    className={`relative flex min-h-[325px] cursor-pointer flex-col rounded-[32px] border-2 p-4 pt-7 shadow-xl transition-colors duration-300 ${isActive
                                             ? "z-10 border-[#ff7800] border-[5px] bg-[#fff4e9] shadow-[0_0_25px_rgba(255,119,0,0.45)]"
                                             : "border-white/80 bg-white"
                                         }`}

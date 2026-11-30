@@ -109,7 +109,7 @@ export default function WhyChooseUs() {
             <motion.h2
               {...animationProps}
               variants={fadeUp}
-              className="mt-5 max-w-[750px] text-[32px] font-extrabold leading-[1.15] tracking-tight text-[#102A43] sm:text-[40px] lg:text-[43px] xl:text-[48px]"
+              className="mt-5 max-w-[750px] text-[25px] font-extrabold leading-[1.15] tracking-tight text-[#102A43] sm:text-[40px] lg:text-[43px] xl:text-[48px]"
             >
               Tired of Racks That{" "}
               <span className="text-[#F58220]">
@@ -121,7 +121,7 @@ export default function WhyChooseUs() {
             <motion.p
               {...animationProps}
               variants={fadeUp}
-              className="mt-4 max-w-[680px] text-[14px] leading-7 text-[#667487] sm:text-[15px]"
+              className="mt-4 max-w-[680px] text-[14px] md:leading-7 text-[#667487] sm:text-[15px]"
             >
               These are the four complaints we hear most from
               Delhi shop owners about their old racks, and what
@@ -132,7 +132,7 @@ export default function WhyChooseUs() {
             <motion.div
               variants={containerVariants}
               {...animationProps}
-              className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2"
+              className="mt-5 md:mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2"
             >
               {problems.map((item, index) => {
                 const Icon = item.icon;
@@ -176,7 +176,7 @@ export default function WhyChooseUs() {
                     </div>
 
                     {/* Solution */}
-                    <div className="mt-3 flex items-start gap-3 rounded-lg bg-[#FFF8F1] px-3 py-3.5 sm:px-3.5">
+                    <div className="md:mt-3 flex items-start gap-3 rounded-lg bg-[#FFF8F1] px-3 py-3.5 sm:px-3.5">
 
                       <div className="flex shrink-0 items-center gap-2 border-r border-[#F58220]/40 pr-3 sm:pr-4">
                         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#F58220] text-white">
@@ -189,7 +189,7 @@ export default function WhyChooseUs() {
                           Our Fix
                         </span>
 
-                        <p className="mt-1 text-[12.5px] leading-[1.65] text-[#344256] sm:text-[13px]">
+                        <p className="mt-1 text-[12.5px] md:leading-[1.65] text-[#344256] sm:text-[13px]">
                           {item.solution}
                         </p>
                       </div>

@@ -135,7 +135,7 @@ export default function DelhiHero({ onSubmitLead }) {
       {/* Main Container */}
       <div className="mx-auto max-w-[1440px] px-5 py-6 sm:px-8 sm:py-12">
 
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 xl:gap-20">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 md:gap-20">
 
           {/* ================= LEFT CONTENT ================= */}
 
@@ -189,7 +189,7 @@ export default function DelhiHero({ onSubmitLead }) {
             {/* Description */}
             <motion.p
               variants={fadeUp}
-              className="mt-4 max-w-[650px] text-[14px] leading-[1.9] text-[#C7D0DD] sm:text-[15px]"
+              className="mt-4 max-w-[650px] text-[14px] md:leading-[1.9] text-[#C7D0DD] sm:text-[15px]"
             >
               Arya Insulation makes supermarket racks in its own
               factory and fits them across Delhi, from Rohini and
@@ -209,7 +209,7 @@ export default function DelhiHero({ onSubmitLead }) {
                   whileHover={
                     reduceMotion ? {} : { y: -3 }
                   }
-                  className="group flex min-h-[58px] items-center gap-3 rounded-lg border border-white/15 bg-white/[0.055] px-3.5 py-3 backdrop-blur-sm transition-all duration-300 hover:border-[#F58220]/70 hover:bg-white/[0.10]"
+                  className="group flex  items-center gap-3 rounded-lg border border-white/15 bg-white/[0.055] px-3.5 py-3 backdrop-blur-sm transition-all duration-300 hover:border-[#F58220]/70 hover:bg-white/[0.10]"
                 >
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#F58220] text-[#0F1B2D]">
                     <Check size={16} strokeWidth={3} />
@@ -225,7 +225,7 @@ export default function DelhiHero({ onSubmitLead }) {
             {/* Trust Rating */}
             <motion.div
               variants={fadeUp}
-              className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/15 pt-6"
+              className="mt-4 md:mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/15 pt-3 md:pt-6"
             >
               <div className="flex items-center gap-1 text-[#F58220]">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -289,7 +289,7 @@ export default function DelhiHero({ onSubmitLead }) {
                 </div>
 
                 <div>
-                  <h2 className="text-[21px] font-extrabold leading-tight tracking-tight sm:text-[24px]">
+                  <h2 className="text-[19px] font-extrabold leading-tight tracking-tight sm:text-[24px]">
                     Get Your Free Rack Layout
                   </h2>
 
@@ -303,7 +303,7 @@ export default function DelhiHero({ onSubmitLead }) {
               </div>
 
               {/* Small Trust Strip */}
-              <div className="mb-6 flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-3 py-2.5 text-[12px] font-medium text-[#5D6979]">
+              <div className="mb-3 md:mb-6 flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-3 py-2.5 text-[12px] font-medium text-[#5D6979]">
                 <Clock3 size={16} className="shrink-0 text-[#F58220]" />
                 Free consultation for Delhi retail businesses
               </div>
@@ -311,7 +311,7 @@ export default function DelhiHero({ onSubmitLead }) {
               {/* Form */}
               <form
                 onSubmit={handleSubmit}
-                className="flex flex-col gap-[17px]"
+                className="flex flex-col gap-2 md:gap-[17px]"
               >
 
                 {/* Name */}
@@ -487,7 +487,7 @@ export default function DelhiHero({ onSubmitLead }) {
               </form>
 
               {/* WhatsApp */}
-              <div className="mt-6 border-t border-[#EDF0F3] pt-5">
+              <div className="mt-3 md:mt-6 border-t border-[#EDF0F3] pt-5">
                 <a
                   href="https://wa.me/918587901795"
                   target="_blank"

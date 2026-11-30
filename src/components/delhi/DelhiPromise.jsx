@@ -253,7 +253,7 @@ export default function DelhiPromise() {
                       }}
                       whileHover={{ rotate: 5 }}
                       transition={{ duration: 0.3 }}
-                      className="flex h-[16px] w-[16px] shrink-0 items-center justify-center rounded-[21px] bg-[#fff0e5] text-[#f36b0b] sm:h-[48px] sm:w-[48px]"
+                      className="flex h-[16px] w-[16px] mt-3 shrink-0 items-center justify-center rounded-[21px] bg-[#fff0e5] text-[#f36b0b] sm:h-[48px] sm:w-[48px]"
                     >
                       <Icon
                         size={35}
@@ -269,7 +269,7 @@ export default function DelhiPromise() {
                         {item.title}
                       </h3>
 
-                      <p className="mt-2 text-base leading-relaxed text-[#344258] sm:text-[15px]">
+                      <p className="mt-2 text-base md:leading-relaxed text-[#344258] sm:text-[15px]">
                         {item.description}
                       </p>
 

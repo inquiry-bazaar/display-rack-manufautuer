@@ -125,7 +125,7 @@ function RackIllustration({ type }) {
 
 export default function RackPricingSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-white px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+    <section className="relative w-full overflow-hidden bg-white px-4 py-6 sm:px-6 lg:px-10 lg:py-16">
 
       {/* TOP PRICE SECTION */}
 
@@ -150,7 +150,7 @@ export default function RackPricingSection() {
 
           <motion.h1
             variants={itemVariants}
-            className="text-[38px] font-extrabold leading-[1.12] tracking-tight text-[#102443] sm:text-5xl "
+            className="text-[26px] font-extrabold leading-[1.12] tracking-tight text-[#102443] sm:text-5xl "
           >
             Supermarket Rack Price
             <span className="block text-[#f36b0b]">in Delhi</span>
@@ -163,7 +163,7 @@ export default function RackPricingSection() {
 
           <motion.p
             variants={itemVariants}
-            className="max-w-xl text-base leading-relaxed text-[#53647b] sm:text-base"
+            className="max-w-xl text-base md:leading-relaxed text-[#53647b] sm:text-base"
           >
             Transparent starting prices for common supermarket racks.
             Delivery and installation anywhere in Delhi are included.
@@ -173,7 +173,7 @@ export default function RackPricingSection() {
 
           <motion.div
             variants={itemVariants}
-            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-5"
+            className="mt-6 md:mt-8 flex flex-wrap items-center gap-x-5 gap-y-5"
           >
             {[
               { icon: Truck, title: "Delivery", desc: "Across Delhi" },
@@ -210,7 +210,7 @@ export default function RackPricingSection() {
             href="https://wa.me/918587901795"
             whileHover={{ scale: 1.035 }}
             whileTap={{ scale: 0.97 }}
-            className="mt-9 flex w-fit items-center justify-center gap-6 rounded-full bg-gradient-to-r from-[#ff7300] to-[#ed5900] px-9 py-4 text-base font-bold text-white shadow-lg shadow-orange-500/20 transition-shadow hover:shadow-orange-500/40 sm:text-base"
+            className="mt-6 md:mt-9 flex w-fit items-center justify-center gap-6 rounded-full bg-gradient-to-r from-[#ff7300] to-[#ed5900] px-9 py-4 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition-shadow hover:shadow-orange-500/40 sm:text-base"
           >
             Get the Exact Price for My Shop
             <ArrowRight size={25} />
@@ -230,7 +230,7 @@ export default function RackPricingSection() {
 
           <div className="grid grid-cols-[75px_1.5fr_1fr_1fr] items-center bg-[#061d3e] text-white sm:grid-cols-[85px_1.5fr_1fr_1fr]">
 
-            <div className="col-span-2 flex items-center gap-3 px-5 py-4">
+            <div className="col-span-2 flex items-center gap-3 px-3 py-4">
               <Grid3X3 size={25} />
               <span className="font-bold sm:text-base">Rack</span>
             </div>
@@ -272,15 +272,15 @@ export default function RackPricingSection() {
                 </div>
               </div>
 
-              <div className="px-2 text-[13px] font-bold leading-tight text-[#102443] sm:px-4 sm:text-base lg:text-lg">
+              <div className="md:px-2 text-[13px] font-bold leading-tight text-[#102443] sm:px-4 sm:text-base lg:text-lg">
                 {rack.name}
               </div>
 
-              <div className="px-1 text-center text-xs font-bold  text-[#53647b] sm:text-base">
+              <div className="md:px-1 text-center text-xs font-bold  text-[#53647b] sm:text-base">
                 {rack.size}
               </div>
 
-              <div className="flex justify-center px-1">
+              <div className="flex justify-center md:px-1">
                 <span className="whitespace-nowrap rounded-full bg-[#fff0e3] px-3 py-2 text-sm font-bold text-[#e96000] sm:px-5 sm:text-lg">
                   {rack.price}
                 </span>
@@ -313,7 +313,7 @@ export default function RackPricingSection() {
             <Store
               size={48}
               strokeWidth={2}
-              className="mb-5 text-white"
+              className="mb-2 md:mb-5 text-white"
             />
 
             <h2 className="text-3xl font-extrabold leading-tight tracking-tight sm:text-3xl">
@@ -345,7 +345,7 @@ export default function RackPricingSection() {
                 >
                   {/* CATEGORY */}
 
-                  <div className="mb-2 flex items-center gap-3">
+                  <div  className="mb-2 flex items-center gap-3">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff2e7] text-[#f36b0b]">
                       <Icon size={35} strokeWidth={2.3} />
                     </div>
