@@ -266,26 +266,15 @@ export default function NoidaContactSection() {
             <div className="group relative mt-5 h-[190px] w-full overflow-hidden rounded-[16px] bg-[#e7edf0] sm:h-[205px] sm:rounded-[20px]">
               <iframe
                 title="Arya Insulation Delhi NCR location map"
-                src="https://maps.google.com/maps?q=28.620564%2C76.995915&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.293860225974!2d76.99580619999999!3d28.6209536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa2953928d61f249f%3A0xf99ffb53d8242306!2sArya%20Industry%E2%80%93%20Supermarket%20Rack%2C%20Slotted%20Angle%20Rack%20and%20Shopping%20Trolley%20Manufacturer%20in%20Delhi%20NCR!5e0!3m2!1sen!2sin!4v1796028810467!5m2!1sen!2sin"
                 className="h-full w-full border-0 grayscale-[15%] transition-all duration-500 group-hover:grayscale-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
 
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=28.620564%2C76.995915"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="absolute left-1/2 top-3 -translate-x-1/2 whitespace-nowrap rounded-xl bg-white px-3 py-2 text-center text-xs font-extrabold leading-tight text-[#102443] shadow-lg sm:top-4 sm:px-4 sm:py-2.5 sm:text-base"
-              >
-                Arya Insulation
-                <br />
-                Delhi NCR, India
-              </a>
+             
 
-              <div className="pointer-events-none absolute left-1/2 top-[48%] -translate-x-1/2 text-[#e74736] drop-shadow-md">
-                <FaMapMarkerAlt className="text-[34px] sm:text-[38px]" />
-              </div>
+            
             </div>
 
             {/* BUSINESS HOURS */}

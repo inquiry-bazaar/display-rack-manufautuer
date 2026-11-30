@@ -16,7 +16,7 @@ import FormSection from "@/components/layout/FormSection";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MAP_URL = "https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d112073.81938414769!2d76.995915!3d28.620564!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjjCsDM3JzE2LjIiTiA3NsKwNTknNDQuOCJF!5e0!3m2!1sen!2sus!4v1795436313387!5m2!1sen!2sus";
+const MAP_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.293860225974!2d76.99580619999999!3d28.6209536!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa2953928d61f249f%3A0xf99ffb53d8242306!2sArya%20Industry%E2%80%93%20Supermarket%20Rack%2C%20Slotted%20Angle%20Rack%20and%20Shopping%20Trolley%20Manufacturer%20in%20Delhi%20NCR!5e0!3m2!1sen!2sin!4v1796028810467!5m2!1sen!2sin";
 
 export default function Contact() {
   const rootRef = useRef(null);
