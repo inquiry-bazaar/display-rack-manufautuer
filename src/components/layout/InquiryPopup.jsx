@@ -172,25 +172,50 @@ export default function InquiryPopup({
             return;
         }
         setLoading(true);
+        let whatsappWindow;
         try {
+           
             const payload = {
+                platform: `${window.location.hostname}${window.location.pathname}`,
                 name: form.name.trim(),
-                phone: form.phone,
+                phone: form.phone.trim(),
                 email: form.email.trim(),
-                city: form.city.trim(),
+                place: form.city.trim(),
                 product: form.product,
                 message: form.message.trim(),
-                source:
-                    options?.source ||
-                    window.location.pathname,
-                pageUrl: window.location.href,
             };
-            const { data } = await axios.post("/api/inquiry", payload, { timeout: 15000 });
-            if (!data?.success) throw new Error(data?.message || "Unable to submit inquiry.");
+            const { data } = await axios.post("/api/contact", payload, {
+                timeout: 15000,
+            });
+            if (!data?.success) {
+                throw new Error(
+                    typeof data?.message === "string"
+                        ? data.message
+                        : "Unable to submit inquiry."
+                );
+            }
+
+            const whatsappText = `Hi, I am ${payload.name}.
+
+Email: ${payload.email}
+Product: ${payload.product}
+
+Message: ${payload.message}
+
+Contact: ${payload.phone}`;
+            const whatsappUrl = `https://wa.me/918587901795?text=${encodeURIComponent(whatsappText)}`;
+
+            if (whatsappWindow) {
+                whatsappWindow.opener = null;
+                whatsappWindow.location.href = whatsappUrl;
+            }
+
             setSuccess(true);
         } catch (err) {
+            whatsappWindow?.close();
+            const responseMessage = err.response?.data?.message;
             setError(
-                err.response?.data?.message ||
+                (typeof responseMessage === "string" && responseMessage) ||
                 err.message ||
                 "Something went wrong. Please try again."
             );

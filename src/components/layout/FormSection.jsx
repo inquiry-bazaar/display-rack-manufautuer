@@ -1,5 +1,6 @@
-import { ArrowUpRight, Building2, ChevronRight, Clock3, Mail, MapPin, Phone, UserRound } from 'lucide-react';
+import { ArrowUpRight, Building2, CheckCircle2, ChevronRight, Clock3, Loader2, Mail, MapPin, Phone, UserRound } from 'lucide-react';
 import React, { useEffect, useRef, useState } from 'react'
+import axios from "axios";
 import categories from "@/utils/data";
 import gsap from "gsap";
 
@@ -104,32 +105,66 @@ export default function FormSection() {
         if (loading) return;
 
         setLoading(true);
-        setStatus({ type: "", message: "" });
+        setStatus({ type: "info", message: "Sending..." });
+        let whatsappWindow;
 
         try {
-            // Replace this section with your actual contact API.
-            // Example:
-            //
-            // const response = await fetch("/api/contact", {
-            //   method: "POST",
-            //   headers: { "Content-Type": "application/json" },
-            //   body: JSON.stringify(form),
-            // });
-            //
-            // if (!response.ok) {
-            //   throw new Error("Failed to send inquiry");
-            // }
 
+            const webisteUrl = window.location.hostname + window.location.pathname;
+            const formData = {
+                platform: webisteUrl,
+                // platformEmail: "aryaindustry36@gmail.com",
+                supplierToken: "6a29506d0dd27bd1398dd5f8",
+                name: form.name.trim(),
+                phone: form.phone.trim(),
+                email: form.email.trim(),
+                place: "N/A",
+                product: form.product,
+                message: form.message.trim(),
+            };
+            const { data } = await axios.post(
+                "/api/contact",
+                formData,
+                { timeout: 15000 }
+            );
+
+            if (!data?.success) {
+                throw new Error(
+                    typeof data?.message === "string"
+                        ? data.message
+                        : "Failed to send. Please try again."
+                );
+            }
+
+            const whatsappText = `Hi, I am ${formData.name}.
+
+Email: ${formData.email}
+Product: ${formData.product}
+
+Message: ${formData.message}
+
+Contact: ${formData.phone}`;
+            const whatsappUrl = `https://wa.me/918587901795?text=${encodeURIComponent(whatsappText)}`;
+
+            if (whatsappWindow) {
+                whatsappWindow.opener = null;
+                whatsappWindow.location.href = whatsappUrl;
+            }
+
+            setForm(initialForm);
             setStatus({
-                type: "info",
-                message:
-                    "The form is ready. Connect your contact API to enable inquiry submissions.",
+                type: "success",
+                message: "Enquiry sent successfully!",
             });
         } catch (error) {
+            whatsappWindow?.close();
+            const responseMessage = error.response?.data?.message;
             setStatus({
                 type: "error",
                 message:
-                    "Something went wrong. Please try again or contact us directly.",
+                    (typeof responseMessage === "string" && responseMessage) ||
+                    error.message ||
+                    "Server error. Please try again later.",
             });
         } finally {
             setLoading(false);
@@ -230,6 +265,8 @@ export default function FormSection() {
                                             id="contact-phone"
                                             type="tel"
                                             name="phone"
+                                            maxLength={10}
+                                            minLength={10}
                                             value={form.phone}
                                             onChange={handleChange}
                                             placeholder="+91 98765 43210"
@@ -330,7 +367,9 @@ export default function FormSection() {
                                     role="status"
                                     className={`flex items-start gap-3 rounded-xl border px-4 py-4 text-sm leading-6 ${status.type === "error"
                                         ? "border-red-200 bg-red-50 text-red-700"
-                                        : "border-blue-200 bg-blue-50 text-blue-800"
+                                        : status.type === "success"
+                                            ? "border-green-200 bg-green-50 text-green-800"
+                                            : "border-blue-200 bg-blue-50 text-blue-800"
                                         }`}
                                 >
                                     <CheckCircle2 size={19} className="mt-0.5 shrink-0" />
@@ -377,10 +416,13 @@ export default function FormSection() {
                                             Our Location
                                         </h4>
                                         <p className="text-sm leading-7 text-white/65">
-                                            New Delhi, India
-                                        </p>
-                                        <p className="mt-1 text-xs leading-6 text-white/45">
-                                            View our location on the map below.
+                                            Arya Industry
+                                            <br />
+                                            Ground Floor, Plot at Kh. No. 13, 18/1 and 8G,
+                                            <br />
+                                            Near Coca-Cola Factory, Najafgarh,
+                                            <br />
+                                            South West Delhi - 110043
                                         </p>
                                     </div>
                                 </div>
@@ -395,9 +437,12 @@ export default function FormSection() {
                                         <h4 className="mb-2 text-sm font-semibold">
                                             Email Address
                                         </h4>
-                                        <p className="text-sm leading-7 text-white/65">
-                                            Add your official business email
-                                        </p>
+                                        <a
+                                            href="mailto:aryaindustry36@gmail.com"
+                                            className="text-sm leading-7 text-white/65 transition-colors hover:text-secondary"
+                                        >
+                                            aryaindustry36@gmail.com
+                                        </a>
                                     </div>
                                 </div>
 
@@ -411,9 +456,12 @@ export default function FormSection() {
                                         <h4 className="mb-2 text-sm font-semibold">
                                             Phone Number
                                         </h4>
-                                        <p className="text-sm leading-7 text-white/65">
-                                            Add your official contact number
-                                        </p>
+                                        <a
+                                            href="tel:+919711282675"
+                                            className="text-sm leading-7 text-white/65 transition-colors hover:text-secondary"
+                                        >
+                                            +91-9711282675
+                                        </a>
                                     </div>
                                 </div>
 

@@ -137,7 +137,7 @@ export default function Contact() {
               <div className="mb-2 flex items-center gap-3">
                 <span className="h-px w-9 bg-secondary" />
                 <span className="text-[11px] font-bold uppercase tracking-[0.23em] text-secondary">
-                  Contact Arya Insulation
+                  Contact Arya Industry
                 </span>
               </div>
 
@@ -199,7 +199,7 @@ export default function Contact() {
             <div className="relative h-[350px] overflow-hidden rounded-[14px] bg-[#E2E8F0] sm:h-[450px] sm:rounded-[20px] lg:h-[530px]">
               <iframe
                 src={MAP_URL}
-                title="Arya Insulation Location - Google Maps"
+                title="Arya Industry Location - Google Maps"
                 width="100%"
                 height="100%"
                 style={{ border: 0 }}
@@ -219,9 +219,12 @@ export default function Contact() {
 
               <div>
                 <p className="text-sm font-semibold text-primary">
-                  Arya Insulation
+                  Arya Industry
                 </p>
-                <p className="text-xs text-muted">Delhi NCR, India</p>
+                <p className="max-w-2xl text-xs leading-5 text-muted">
+                  Ground Floor, Plot at Kh. No. 13, 18/1 and 8G, Near Coca-Cola
+                  Factory, Najafgarh, South West Delhi - 110043
+                </p>
               </div>
             </div>
 
