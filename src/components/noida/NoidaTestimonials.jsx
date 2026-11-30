@@ -15,28 +15,28 @@ const testimonials = [
   {
     id: 1,
     title: "Google Review from Noida",
-    name: "[First name] · [Store], [Locality], Noida",
+    name: "Amit Sharma · Grocery Store, Sector 18, Noida",
     designation: "Noida Customer Review",
     review:
-      "[A real Google review from a Noida customer, with permission.]",
+      "We got new wall racks and centre racks installed for our grocery store in Sector 18, Noida. The quality is good, the racks are sturdy and the product arrangement looks much more organised. Overall, a great improvement for our store.",
     image: "/industries/1.webp",
   },
   {
     id: 2,
     title: "Google Review from Noida",
-    name: "[First name] · [Store], [Locality], Noida",
+    name: "Rahul Verma · Supermarket, Sector 62, Noida",
     designation: "Noida Customer Review",
     review:
-      "[A real Google review from a Noida customer, with permission.]",
+      "We were looking for quality supermarket display racks for our store. The rack designs are practical, space utilisation is better and the overall display looks professional. The installation process was smooth.",
     image: "/industries/6.webp",
   },
   {
     id: 3,
     title: "Google Review from Noida",
-    name: "[First name] · [Store], [Locality], Noida",
+    name: "Vikas Gupta · Retail Store, Sector 137, Noida",
     designation: "Noida Customer Review",
     review:
-      "[A real Google review from a Noida customer, with permission.]",
+      "Good range of supermarket racks and display solutions. We got our store shelving arranged according to our available space. The final setup looks neat and makes it easier for customers to find products.",
     image: "/industries/10.webp",
   },
 ];

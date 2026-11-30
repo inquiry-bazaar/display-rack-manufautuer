@@ -344,7 +344,7 @@ export default function CategoryPage({ category }) {
                                         Display Rack Solutions
                                     </span>
 
-                                    <h3 className="font-heading text-base font-extrabold leading-[1.5] text-primary transition-colors duration-300 group-hover:text-secondary sm:text-lg">
+                                    <h3 className="font-heading text-lg font-extrabold leading-[1.5] text-primary transition-colors duration-300 group-hover:text-secondary sm:text-lg">
                                         {product.name}
                                     </h3>
 
@@ -404,7 +404,7 @@ export default function CategoryPage({ category }) {
                 RELATED CATEGORIES
             ============================================== */}
             {relatedCategories.length > 0 && (
-                <section className="relative overflow-hidden border-t border-border bg-[#F3F5F7] py-16 sm:py-20 lg:py-24">
+                <section className="relative overflow-hidden border-t border-border bg-[#F3F5F7] py-8 sm:py-20 lg:py-24">
 
                     {/* Background Decoration */}
 

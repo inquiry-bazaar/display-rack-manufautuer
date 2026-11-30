@@ -101,7 +101,7 @@ function ProductCard({ product }) {
                     </span>
                 </div>
 
-                <h3 className="font-heading text-[18px] font-extrabold leading-[1.4] tracking-[-0.025em] text-primary transition-colors duration-300 group-hover:text-secondary">
+                <h3 className="font-heading text-lg font-extrabold leading-[1.4] tracking-[-0.025em] text-primary transition-colors duration-300 group-hover:text-secondary">
                     {product.name}
                 </h3>
 

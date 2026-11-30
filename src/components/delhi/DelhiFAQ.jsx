@@ -21,44 +21,45 @@ const faqs = [
   {
     question: "What is the price of supermarket racks in Delhi?",
     answer:
-      "Wall racks start at ₹[X] and double sided gondolas at ₹[X], with delivery and fitting in Delhi [included / extra]. A small kirana shop usually needs ₹[X]–₹[Y] of racks in total. Use the calculator above for your shop.",
+      "Our starting prices in Delhi are ₹4,000 for Wall Racks, ₹2,500 for Wall Mounted Racks and ₹6,000 for Centre Racks. Shopping Trolleys start at ₹2,400, Shopping Baskets at ₹250 and Cash Counters at ₹20,000. The final cost depends on rack dimensions, quantity, configuration and installation requirements.",
   },
   {
     question: "How do I choose a supermarket rack manufacturer in Delhi?",
     answer:
-      "Ask for the sheet thickness in writing, the shelf load rating and the warranty, and look at stores they have already fitted in Delhi. A maker with its own factory and fitters can also give you firm delivery dates.",
+      "Look for a manufacturer offering durable materials, suitable shelf load capacity, custom rack dimensions and professional installation. Compare product quality, finishing, pricing and previous installation projects before choosing your supermarket rack manufacturer in Delhi.",
   },
   {
     question: "Do you deliver to all areas of Delhi?",
     answer:
-      "Yes. We deliver and install in North, West, South, East and Central Delhi, usually within [X] working days of approving the layout.",
+      "We cater to supermarket and retail store requirements across North, South, East, West and Central Delhi. Delivery and installation timelines depend on the order quantity, product selection and site location.",
   },
   {
     question: "Is the site visit really free? Do I pay any advance?",
     answer:
-      "Yes, the visit and layout are free anywhere in Delhi, with no obligation. If you order, we take [X]% advance and the balance [on installation].",
+      "Contact our team to discuss your store requirements and arrange a site visit. We assess the available space, recommend suitable rack configurations and provide a quotation before proceeding with the order. Advance payment terms are shared during order confirmation.",
   },
   {
     question: "Can I see the racks before ordering?",
     answer:
-      "Yes. Visit our factory at [location], or we can show you a store we've fitted near you in Delhi.",
+      "Yes. You can discuss available rack designs, dimensions, materials and product configurations with our team before placing your order. We can also share product images and project references to help you make an informed decision.",
   },
   {
     question: "How long does installation take?",
     answer:
-      "A [300] sq ft shop usually takes [1] day, and a [1,000] sq ft supermarket about [2] days.",
+      "Installation time depends on store size, rack quantity and layout complexity. Smaller retail shops may take around 1 day, while larger supermarket projects may require 2–3 days or more.",
   },
   {
     question: "Do you give a GST invoice?",
     answer:
-      "Yes, every order comes with a GST invoice.",
+      "Yes, GST invoices are provided for eligible orders. You can request your GST invoice and share your business GST details while confirming the order.",
   },
   {
     question: "What is your contact number in Delhi?",
     answer:
-      "Call or WhatsApp +91 [number], [Mon–Sat, 9:30 am – 7 pm].",
+      "Contact our sales team by phone or WhatsApp to discuss supermarket racks, shopping trolleys, shopping baskets and cash counters. Our team can help you with product selection, pricing and quotations.",
   },
 ];
+
 
 
 function FAQItem({ item, index, isOpen, onToggle }) {

@@ -16,49 +16,80 @@ import {
   Clock,
   Handshake,
   ChevronRight,
+  IndianRupee,
 } from "lucide-react";
 
 const rackPrices = [
-  { name: "Wall rack, 5 shelves", size: "6 ft × 3 ft", price: "₹7,500", type: "wall" },
-  { name: "Wall rack, 6 shelves", size: "7 ft × 4 ft", price: "₹9,800", type: "wall" },
-  { name: "Double sided gondola", size: "5 ft × 3 ft", price: "₹11,500", type: "gondola" },
-  { name: "Fruit & vegetable rack", size: "3-tier, 4 ft", price: "₹8,900", type: "fruit" },
-  { name: "Heavy duty rack", size: "7 ft × 4 ft", price: "₹13,800", type: "heavy" },
-  { name: "Checkout counter", size: "4 ft", price: "₹18,500", type: "counter" },
+  {
+    name: "Wall Rack",
+    size: "5 Shelves",
+    price: "₹4,000",
+    type: "wall",
+  },
+  {
+    name: "Wall Mounted Rack",
+    size: "6 ft × 3 ft",
+    price: "₹2,500",
+    type: "wall",
+  },
+  {
+    name: "Centre Rack",
+    size: "Double Sided",
+    price: "₹6,000",
+    type: "gondola",
+  },
+  {
+    name: "Shopping Trolley",
+    size: "Standard Size",
+    price: "₹2,400",
+    type: "trolley",
+  },
+  {
+    name: "Shopping Basket",
+    size: "Standard Size",
+    price: "₹250",
+    type: "basket",
+  },
+  {
+    name: "Cash Counter",
+    size: "Standard Size",
+    price: "₹20,000",
+    type: "counter",
+  },
 ];
 
 const storeTypes = [
   {
-    category: "SMALL KIRANA",
-    area: "150–300 sq ft",
-    description: "4–6 wall racks + counter",
-    price: "₹75,000",
+    category: "Wall Rack",
+    area: "Height 7 ft  Shelves 5",
+    description: "Wall-mounted display racks for organised product storage",
+    price: "₹4,000",
     priceEnd: "– ₹1,20,000",
     time: "1 day",
     icon: Store,
   },
   {
-    category: "LARGE KIRANA",
-    area: "300–600 sq ft",
-    description: "8–12 wall racks + 1 gondola run + counter",
-    price: "₹1,20,000",
+    category: "Centre Rack",
+    area: "Height 7 ft  Length 3 ft",
+    description: "Double-sided centre display racks for maximum product visibility",
+    price: "₹6,000",
     priceEnd: "– ₹2,40,000",
     time: "1–2 days",
     icon: Store,
   },
   {
-    category: "MINI SUPERMARKET",
-    area: "600–1,500 sq ft",
-    description: "15–25 wall racks + 2 gondola runs + fruit racks",
-    price: "₹2,40,000",
+    category: "Wall Mounted Rack",
+    area: "Height 6 ft  Length 3 ft",
+    description: "Space-saving wall-mounted racks for efficient product display",
+    price: "₹2,500",
     priceEnd: "– ₹5,50,000",
     time: "2–3 days",
-    icon: ShoppingCart,
+    icon: Store,
   },
   {
     category: "SUPERMARKET",
     area: "1,500+ sq ft",
-    description: "Full layout with end caps and checkouts",
+    description: "Complete supermarket shelving and display rack solutions",
     custom: true,
     icon: Store,
   },
@@ -337,91 +368,97 @@ export default function RackPricingSection() {
               const Icon = store.icon;
 
               return (
-                <motion.div
-                  key={store.category}
-                  variants={itemVariants}
-                  whileHover={{ y: -7 }}
-                  className="flex min-w-0 flex-col rounded-[22px] border border-slate-200 bg-white p-4 shadow-lg sm:p-4"
-                >
-                  {/* CATEGORY */}
+                
+<motion.div
+  key={store.category}
+  variants={itemVariants}
+  whileHover={{ y: -7 }}
+  className="flex min-w-0 flex-col rounded-[22px] border border-slate-200 bg-white p-4 shadow-lg sm:p-4"
+>
+  {/* CATEGORY */}
 
-                  <div  className="mb-2 flex items-center gap-3">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff2e7] text-[#f36b0b]">
-                      <Icon size={35} strokeWidth={2.3} />
-                    </div>
+  <div className="mb-2 flex items-center gap-3">
+    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fff2e7] text-[#f36b0b]">
+      <Icon size={35} strokeWidth={2.3} />
+    </div>
 
-                    <div className="min-w-0">
-                      <span className="inline-block whitespace-nowrap rounded-full bg-[#fff0e3] px-3 py-1 text-[11px] font-extrabold text-[#e85b00] sm:text-[9px]">
-                        {store.category}
-                      </span>
+    <div className="min-w-0">
+      <span className="inline-block whitespace-nowrap rounded-full bg-[#fff0e3] px-3 py-1 text-[11px] font-extrabold text-[#e85b00] sm:text-[9px]">
+        {store.category}
+      </span>
 
-                      <h3 className="mt-2 text-xl font-extrabold tracking-tight text-[#102443] sm:text-[15px]">
-                        {store.area}
-                      </h3>
-                    </div>
-                  </div>
+      <h3 className="mt-2 text-xl font-extrabold tracking-tight text-[#102443] sm:text-[15px]">
+        {store.area}
+      </h3>
+    </div>
+  </div>
 
-                  {/* DESCRIPTION */}
+  {/* DESCRIPTION */}
 
-                  <p className="min-h-[54px] px-1 py-2 text-sm font-medium leading-relaxed text-[#53647b] sm:text-sm">
-                    {store.description}
-                  </p>
+  <p className="min-h-[54px] px-1 py-2 text-sm font-medium leading-relaxed text-[#53647b] sm:text-sm">
+    {store.description}
+  </p>
 
-                  {/* PRICE AND TIME */}
+  {/* PRICE AND TIME */}
 
-                  <div className="mt-auto grid min-h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl bg-[#fff0e3] px-3 py-3">
+  <div className="mt-auto grid min-h-[76px] grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl bg-[#fff0e3] px-1 py-3">
 
-                    {store.custom ? (
-                      <div className="col-span-3 flex items-center justify-center gap-3 text-center">
-                        <Handshake
-                          size={32}
-                          className="shrink-0 text-[#f36b0b]"
-                        />
-                        <span className="text-base font-extrabold leading-tight text-[#102443]">
-                          Custom quote
-                          <br />
-                          after site visit
-                        </span>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="flex items-center gap-2">
-                          <CalendarDays
-                            size={25}
-                            className="shrink-0 text-[#f36b0b]"
-                          />
+    {store.custom ? (
+      <div className="col-span-3 flex items-center justify-center gap-3 text-center">
+        <Handshake
+          size={32}
+          className="shrink-0 text-[#f36b0b]"
+        />
 
-                          <div className="min-w-0">
-                            <p className="text-sm font-extrabold leading-tight text-[#102443] sm:text-[10px]">
-                              {store.price}
-                            </p>
-                            <p className="text-xs font-bold text-[#102443] sm:text-[10px]">
-                              {store.priceEnd}
-                            </p>
-                          </div>
-                        </div>
+        <span className="text-base font-extrabold leading-tight text-[#102443]">
+          Custom quote
+          <br />
+          after site visit
+        </span>
+      </div>
+    ) : (
+      <>
+        {/* PRICE */}
 
-                        <div className="h-10 w-px bg-[#b9bdc6]" />
+        <div className="flex min-w-0 items-center gap-2">
+          <IndianRupee
+            size={30}
+            strokeWidth={2.5}
+            className="shrink-0 text-[#f36b0b]"
+          />
 
-                        <div className="flex items-center gap-2">
-                          <Clock
-                            size={26}
-                            className="shrink-0 text-[#f36b0b]"
-                          />
+          <p className="text-base font-black leading-none tracking-tight text-[#102443] sm:text-xl">
+            {store.price}
+          </p>
+        </div>
 
-                          <div className="min-w-0">
-                            <p className="text-sm font-bold leading-tight text-[#102443] sm:text-sm">
-                              Fitted in
-                            </p>
-                            <p className="text-sm font-extrabold text-[#102443] sm:text-sm">
-                              {store.time}
-                            </p>
-                          </div>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </motion.div>
+        {/* DIVIDER */}
+
+        <div className="h-10 w-px bg-[#b9bdc6]" />
+
+        {/* FITTING TIME */}
+
+        <div className="flex min-w-0 items-center gap-2">
+          <Clock
+            size={24}
+            className="shrink-0 text-[#f36b0b]"
+          />
+
+          <div className="min-w-0">
+            <p className="text-sm font-bold leading-tight text-[#102443]">
+              Fitted in
+            </p>
+
+            <p className="text-sm font-extrabold text-[#102443]">
+              {store.time}
+            </p>
+          </div>
+        </div>
+      </>
+    )}
+  </div>
+</motion.div>
+
               );
             })}
           </motion.div>

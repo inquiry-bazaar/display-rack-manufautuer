@@ -12,7 +12,7 @@ const message =
 
 export default function FloatingContact() {
     return (
-        <div className="fixed bottom-5 right-4 z-[60] flex flex-col items-end gap-3 sm:bottom-7 sm:right-7 sm:gap-4">
+        <div className="hidden md:flex fixed bottom-5 right-4 z-[60]  flex-col items-end gap-3 sm:bottom-7 sm:right-7 sm:gap-4">
 
             {/* ================= WHATSAPP BUTTON ================= */}
 

@@ -203,7 +203,7 @@ export default function About() {
             </section>
 
             {/* ================= WHO WE ARE ================= */}
-            <section className="about-intro relative overflow-hidden bg-white py-10 sm:py-12 lg:py-15">
+            <section className="about-intro relative overflow-hidden bg-white py-6 sm:py-12 lg:py-15">
                 {/* Background decoration */}
                 <div className="pointer-events-none absolute -left-32 top-20 h-[500px] w-[500px] rounded-full bg-[#F3F5F7] blur-[100px]" />
 
@@ -248,7 +248,7 @@ export default function About() {
                         </div>
 
                         {/* RIGHT CONTENT */}
-                        <div className="about-content pt-6 lg:pt-0">
+                        <div className="about-content pt-3 lg:pt-0">
                             {/* Eyebrow */}
                             <div className="about-content-reveal mb-2 flex items-center gap-3">
                                 <span className="h-[2px] w-11 bg-secondary" />
@@ -313,12 +313,12 @@ export default function About() {
                                     return (
                                         <div
                                             key={index}
-                                            className="about-stat group flex min-h-[145px] flex-col items-center justify-center rounded-[16px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-secondary/30 hover:bg-white hover:shadow-[0_15px_35px_-15px_rgba(16,42,67,0.2)]"
+                                            className="about-stat group flex min-h-[145px] flex-col items-center justify-center rounded-[16px] border border-[#E2E8F0] bg-[#F8FAFC] px-2 py-3 md:py-5 text-center transition-all duration-300 hover:-translate-y-1 hover:border-secondary/30 hover:bg-white hover:shadow-[0_15px_35px_-15px_rgba(16,42,67,0.2)]"
                                         >
                                             <Icon
                                                 size={25}
                                                 strokeWidth={1.8}
-                                                className="mb-3 text-secondary"
+                                                className="mb-2 md:mb-3 text-secondary"
                                             />
 
                                             <div className="font-heading text-[clamp(1.55rem,2.2vw,2.3rem)] font-extrabold leading-none tracking-[-0.05em] text-primary">
@@ -334,7 +334,7 @@ export default function About() {
                                                 )}
                                             </div>
 
-                                            <p className="mt-3 max-w-[110px] text-[11px] font-semibold leading-[1.5] text-primary/80">
+                                            <p className="mt-1 md:mt-3 max-w-[110px] text-[11px] font-semibold leading-[1.5] text-primary/80">
                                                 {stat.label}
                                             </p>
                                         </div>

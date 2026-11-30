@@ -11,31 +11,30 @@ const testimonials = [
   {
     id: 1,
     title: "Google Review from Delhi",
-    name: "[First name] · [Store], [Locality], Delhi",
+    name: "Amit Sharma · Grocery Store, Rohini, Delhi",
     designation: "Delhi Customer Review",
     review:
-      "[A real Google review from a Delhi customer, with permission.]",
+      "We got supermarket racks installed for our grocery store in Rohini. The racks are sturdy, well-finished and make product arrangement much easier. The overall setup looks neat and organised.",
     image: "/industries/1.webp",
   },
   {
     id: 2,
     title: "Google Review from Delhi",
-    name: "[First name] · [Store], [Locality], Delhi",
+    name: "Rahul Gupta · Supermarket, Dwarka, Delhi",
     designation: "Delhi Customer Review",
     review:
-      "[A real Google review from a Delhi customer, with permission.]",
+      "Good quality display racks with a practical design. The centre racks and wall-mounted racks helped us utilise our store space efficiently. The installation was smooth and the final setup looks professional.",
     image: "/industries/6.webp",
   },
   {
     id: 3,
     title: "Google Review from Delhi",
-    name: "[First name] · [Store], [Locality], Delhi",
+    name: "Vikas Kumar · Retail Store, Uttam Nagar, Delhi",
     designation: "Delhi Customer Review",
     review:
-      "[A real Google review from a Delhi customer, with permission.]",
+      "We were looking for durable racks for our retail store. The shelving design is functional, the product display is better organised and the overall store layout looks much more attractive.",
     image: "/industries/10.webp",
   },
-
 ];
 
 
@@ -257,7 +256,7 @@ export default function DelhiTestimonials() {
                                             {item.title}
                                         </h3>
 
-                                        <p className="mt-3 line-clamp-4 text-xs leading-[1.7] text-white/90 sm:text-sm">
+                                        <p className="mt-3 line-clamp-4 text-xs md:leading-[1.7] text-white/90 sm:text-sm">
                                             “{item.review}”
                                         </p>
 

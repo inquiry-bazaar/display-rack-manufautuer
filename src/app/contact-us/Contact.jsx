@@ -160,9 +160,9 @@ export default function Contact() {
       <FormSection />
 
       {/* ================= GOOGLE MAP ================= */}
-      <section className="bg-[#F3F5F7] border border-orange-300 pb-10 sm:py-12 lg:py-16">
+      <section className="bg-[#F3F5F7] border border-orange-300 pb-10 py-6 sm:py-12 lg:py-16">
         <div className="mx-auto max-w-[1450px] px-5 sm:px-8 lg:px-12">
-          <div className="contact-reveal mb-8 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
+          <div className="contact-reveal mb-4  md:mb-8 flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
             <div>
               <div className="mb-2 flex items-center gap-3">
                 <span className="h-px w-9 bg-secondary" />

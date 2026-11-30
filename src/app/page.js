@@ -11,6 +11,7 @@ import RackShowcase from '@/components/home/RackShowcase'
 import Testimonials from '@/components/home/Testimonials'
 import WhyChooseUs from '@/components/home/WhyChooseUs'
 import YoutubeShorts from '@/components/home/YoutubeShorts'
+import MobileBottomNav from '@/components/layout/MobileBottomNav'
 import React from 'react'
 
 export default function page() {
@@ -29,6 +30,7 @@ export default function page() {
       <Testimonials />
       <FAQ />
       <ProjectsGallery />
+     
     </>
   )
 }

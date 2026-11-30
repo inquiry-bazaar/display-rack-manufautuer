@@ -4,6 +4,7 @@ import "./globals.css"; import Navbar from "@/components/layout/Navbar";
 import SmoothScroll from "@/components/layout/Scroll";
 import Footer from "@/components/layout/Footer";
 import FloatingContact from "@/components/layout/FloatingContact";
+import MobileBottomNav from "@/components/layout/MobileBottomNav";
 ;
 
 const manrope = Manrope({
@@ -35,6 +36,7 @@ export default function RootLayout({ children }) {
           <main>{children}</main>
           <Footer />
           <FloatingContact />
+          <MobileBottomNav/>
         </SmoothScroll>
       </body>
     </html>

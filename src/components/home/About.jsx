@@ -140,7 +140,7 @@ export default function About() {
             <div className="pointer-events-none absolute -right-40 bottom-0 h-[500px] w-[500px] rounded-full bg-primary/5 blur-[130px]" />
 
             <div className="relative mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
-                <div className="grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-20">
+                <div className="grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 xl:gap-20">
                     {/* ================= LEFT CONTENT ================= */}
                     <div className="relative z-10">
                         {/* Eyebrow */}
@@ -169,7 +169,7 @@ export default function About() {
                             strength, functionality, and modern design.
                         </p>
 
-                        <p className="about-reveal mt-4 max-w-[600px] text-sm leading-6 text-muted sm:text-base">
+                        <p className="about-reveal mt-4 max-w-[600px] text-base leading-6 text-muted sm:text-base">
                             From organized supermarket aisles to efficient
                             warehouse storage, our rack systems are designed
                             to help businesses utilize space effectively,
@@ -201,7 +201,7 @@ export default function About() {
                         <div className="about-reveal mt-5">
                             <Link
                                 href="/about-us"
-                                className="group inline-flex min-h-[56px] items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-secondary hover:shadow-xl"
+                                className="group inline-flex  items-center justify-center gap-3 rounded-lg bg-primary px-8 py-4 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-secondary hover:shadow-xl"
                             >
                                 More About Us
 

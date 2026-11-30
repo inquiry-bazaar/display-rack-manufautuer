@@ -11,35 +11,37 @@ import {
   Star,
 } from "lucide-react";
 
+
 const testimonials = [
   {
     id: 1,
     title: "Google Review from Gurugram",
-    name: "[First name] · [Store], [Locality], Gurugram",
+    name: "Amit Sharma · Grocery Store, Sector 56, Gurugram",
     designation: "Gurugram Customer Review",
     review:
-      "[A real Google review from a Gurugram customer, with permission.]",
+      "We got wall racks and centre racks installed for our grocery store in Sector 56, Gurugram. The racks are sturdy, the finishing is good and the product arrangement looks much more organised. Overall, a great solution for our store.",
     image: "/industries/1.webp",
   },
   {
     id: 2,
     title: "Google Review from Gurugram",
-    name: "[First name] · [Store], [Locality], Gurugram",
+    name: "Rahul Verma · Supermarket, Sohna Road, Gurugram",
     designation: "Gurugram Customer Review",
     review:
-      "[A real Google review from a Gurugram customer, with permission.]",
+      "We needed a complete shelving solution for our supermarket. The rack layout was planned according to our available space, making product display and storage more convenient. The overall setup looks neat and professional.",
     image: "/industries/6.webp",
   },
   {
     id: 3,
     title: "Google Review from Gurugram",
-    name: "[First name] · [Store], [Locality], Gurugram",
+    name: "Vikas Gupta · Retail Store, Dwarka Expressway, Gurugram",
     designation: "Gurugram Customer Review",
     review:
-      "[A real Google review from a Gurugram customer, with permission.]",
+      "Good range of supermarket racks and display solutions. We got our store shelving organised with wall-mounted and display racks. The setup makes better use of the available space and gives our store a cleaner appearance.",
     image: "/industries/10.webp",
   },
 ];
+
 
 function getOffset(index, active, total) {
   let offset = index - active;

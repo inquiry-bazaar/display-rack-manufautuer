@@ -18,43 +18,50 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 
 
+
 const faqs = [
   {
     question: "What is the price of supermarket racks in Gurugram?",
     answer:
-      "A society store usually needs ₹75,000–₹1,50,000 of racks, and a single wall rack starts at approximately ₹8,500. Premium finishes and LED shelves add to the price. Use the estimator above for your store.",
+      "Our starting prices are ₹4,000 for Wall Racks, ₹2,500 for Wall Mounted Racks and ₹6,000 for Centre Racks. Shopping Trolleys start at ₹2,400, Shopping Baskets at ₹250 and Cash Counters at ₹20,000. The final price depends on rack dimensions, quantity, material, finish and installation requirements. Use our estimator above to plan your store budget.",
   },
   {
-    question: "Do you install racks inside residential societies?",
+    question: "Do you install racks inside residential societies in Gurugram?",
     answer:
-      "Yes. We arrange gate passes and work timings with the RWA or maintenance office, and fit within the allowed hours.",
+      "Yes. We provide supermarket rack installation for grocery stores and convenience shops inside residential societies across Gurugram. We can coordinate with the RWA or maintenance office regarding gate passes, delivery access and permitted installation timings.",
   },
   {
     question: "Do you make racks for quick-commerce dark stores?",
     answer:
-      "Yes. We supply heavy-duty bays with label strips and plan the layout around picking. A 3,000 sq ft dark store can usually be fitted within 10–15 working days, depending on the layout and project requirements.",
+      "Yes. We provide heavy-duty storage and display rack solutions for quick-commerce dark stores in Gurugram. Our layouts can be planned around product categories, picking operations, storage capacity and inventory movement to improve space utilisation and workflow efficiency.",
   },
   {
     question: "Can you fit racks at night in a running store or mall?",
     answer:
-      "Yes. We offer night and early-morning fitting wherever site permissions allow, so your store can continue operating during regular business hours.",
+      "Yes. Night-time and early-morning installation can be arranged for running retail stores and mall outlets, subject to site permissions and management guidelines. This helps minimise disruption to regular business operations.",
   },
   {
-    question: "Can I get black or wood-finish racks?",
+    question: "Can I get black or wood-finish supermarket racks?",
     answer:
-      "Yes. We powder coat in matte black, white, grey or other RAL shades, and can fit wood-laminate shelves and LED shelf lights to match your store interiors.",
+      "Yes. Supermarket racks can be customised with different colours and finishes, including matte black, white, grey and wood-finish shelves, subject to availability. You can discuss your preferred colour, shelf design and store interior requirements with our team.",
   },
   {
     question: "Do you deliver to Manesar, Sohna and Dwarka Expressway?",
     answer:
-      "Yes. We deliver and install supermarket racks across Manesar, Sohna, Dwarka Expressway and other Gurugram locations. Delivery and installation schedules are confirmed during your site visit.",
+      "Yes. We provide supermarket rack solutions across Gurugram, including Manesar, Sohna, Dwarka Expressway, Golf Course Road, Golf Course Extension Road, New Gurgaon and surrounding commercial areas. Delivery and installation charges and timelines are confirmed according to your project location.",
+  },
+  {
+    question: "Do you provide shopping trolleys, baskets and cash counters in Gurugram?",
+    answer:
+      "Yes. We offer shopping trolleys starting at ₹2,400, shopping baskets starting at ₹250 and cash counters starting at ₹20,000. These products can be included in your supermarket setup along with wall racks, wall-mounted racks and centre racks.",
   },
   {
     question: "What is your contact number in Gurugram?",
     answer:
-      "Contact Arya Insulation Private Limited by phone or WhatsApp through our website contact page. Our working hours are Monday to Saturday, 9:30 AM to 7:00 PM.",
+      "Contact Arya Insulation Private Limited through our website contact page for supermarket rack enquiries, product pricing, customised layouts and installation requirements in Gurugram. Our working hours are Monday to Saturday, 9:30 AM to 7:00 PM.",
   },
 ];
+
 
 
 

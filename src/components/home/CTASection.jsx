@@ -105,7 +105,7 @@ export default function CTASection({
             ref={sectionRef}
             className={`relative w-full overflow-hidden bg-white ${className}`}
         >
-            <div className="relative isolate min-h-[650px] overflow-hidden sm:min-h-[620px] lg:min-h-[590px] xl:min-h-[640px]">
+            <div className="relative isolate min-h-[550px] overflow-hidden sm:min-h-[620px] lg:min-h-[590px] xl:min-h-[640px]">
                 {/* BACKGROUND IMAGE */}
                 <div
                     ref={imageRef}
@@ -124,7 +124,7 @@ export default function CTASection({
                 <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-white via-white/95 to-white/25 lg:hidden" />
 
                 {/* CONTENT */}
-                <div className="relative mx-auto flex min-h-[650px] max-w-[1500px] items-center px-5 py-16 sm:min-h-[620px] sm:px-8 lg:min-h-[590px] lg:px-12 xl:min-h-[640px]">
+                <div className="relative mx-auto flex min-h-[550px] max-w-[1500px] items-center px-5 py-6 sm:min-h-[620px] sm:px-8 lg:min-h-[590px] lg:px-12 xl:min-h-[640px]">
                     <div className="w-full max-w-[610px] lg:w-[49%]">
                         {/* EYEBROW */}
                         <div className="cta-animate mb-6 flex items-center gap-4">

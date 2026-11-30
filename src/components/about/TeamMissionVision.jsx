@@ -216,7 +216,7 @@ export default function TeamMissionVision() {
     return (
         <section
             ref={sectionRef}
-            className="relative overflow-hidden bg-[#F3F5F7] py-10 sm:py-12 lg:py-15"
+            className="relative overflow-hidden bg-[#F3F5F7] py-7 sm:py-12 lg:py-15"
         >
             {/* Background decorations */}
             <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-primary/5 blur-[120px]" />
@@ -228,7 +228,7 @@ export default function TeamMissionVision() {
                 {/* ================= HEADING ================= */}
                 <div
                     ref={headingRef}
-                    className="mb-14 grid gap-7 lg:mb-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20"
+                    className="mb-7 md:mb-14 grid gap-7 lg:mb-20 lg:grid-cols-[1.2fr_0.8fr] lg:items-end lg:gap-20"
                 >
                     <div>
                         {/* Eyebrow */}
@@ -252,7 +252,7 @@ export default function TeamMissionVision() {
                         </h2>
                     </div>
 
-                    <p className="tmv-heading max-w-[460px] text-[15px] leading-[1.85] text-muted sm:text-base lg:pb-2">
+                    <p className="tmv-heading max-w-[460px] text-[15px] md:leading-[1.85] text-muted sm:text-base lg:pb-2">
                         Our people, purpose, and vision define everything we do.
                         Together, we create innovative storage and display
                         solutions designed to transform businesses and build a
@@ -275,7 +275,7 @@ export default function TeamMissionVision() {
                                 ref={(el) => {
                                     cardsRef.current[index] = el;
                                 }}
-                                className="group relative isolate flex min-h-[540px] flex-col justify-end overflow-hidden rounded-[24px] bg-primary p-6 shadow-[0_20px_50px_-15px_rgba(16,42,67,0.35)] will-change-transform sm:min-h-[560px] sm:p-8 lg:min-h-[550px] lg:p-7"
+                                className="group relative isolate flex min-h-[500px] flex-col justify-end overflow-hidden rounded-[24px] bg-primary p-6 shadow-[0_20px_50px_-15px_rgba(16,42,67,0.35)] will-change-transform sm:min-h-[560px] sm:p-8 lg:min-h-[550px] lg:p-7"
                             >
                                 {/* Full Background Image */}
                                 <div className="absolute inset-0 -z-30 overflow-hidden">
@@ -322,7 +322,7 @@ export default function TeamMissionVision() {
                                     </h3>
 
                                     {/* Description */}
-                                    <p className="mt-2 text-[13px] leading-[1.85] text-white/85 sm:text-[14px]">
+                                    <p className="mt-2 text-[13px] md:leading-[1.85] text-white/85 sm:text-[14px]">
                                         {card.description}
                                     </p>
 

@@ -17,43 +17,45 @@ import {
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 
+
 const faqs = [
   {
     question: "What is the price of supermarket racks in Noida?",
     answer:
-      "Our Society Kirana Starter package costs ₹[X] fitted, and a Mini Supermarket package ₹[X]. Single wall racks start at ₹[X].",
+      "Our starting prices are ₹4,000 for Wall Racks, ₹2,500 for Wall Mounted Racks and ₹6,000 for Centre Racks. Shopping Trolleys start at ₹2,400, Shopping Baskets at ₹250 and Cash Counters at ₹20,000. Final pricing depends on rack dimensions, quantity, configuration and installation requirements.",
   },
   {
     question: "Do you deliver to Greater Noida and Noida Extension?",
     answer:
-      "Yes. We deliver and fit across Noida, Greater Noida, Greater Noida West and the Expressway sectors [at no extra charge].",
+      "Yes. We provide supermarket rack solutions for Noida, Greater Noida, Greater Noida West (Noida Extension) and sectors along the Noida Expressway. Delivery and installation charges, if applicable, are confirmed according to your project location and order.",
   },
   {
-    question: "My shop isn't handed over yet. Can I order now?",
+    question: "My shop isn't handed over yet. Can I order racks now?",
     answer:
-      "Yes. Order to lock the price and we'll hold the finished racks for up to [X] days, then fit them once you get possession.",
+      "Yes. You can discuss your requirements and plan your supermarket rack layout before receiving possession of your shop. We can prepare a quotation based on your store dimensions and coordinate the installation schedule once the site is ready.",
   },
   {
     question: "Can I change what's in a package?",
     answer:
-      "Yes. Add or remove racks, change sizes or colours, and we'll re-price it before you approve.",
+      "Yes. You can customise your supermarket rack package by adding or removing wall racks, centre racks, shopping trolleys, baskets and cash counters. We can also adjust rack dimensions and configurations according to your store layout and provide an updated quotation.",
   },
   {
     question: "Do you make racks for mobile accessory shops?",
     answer:
-      "Yes. Our Mobile Shop Pack uses MS pegboard and slotted wall panels with hooks, plus counter racks for small items.",
+      "Yes. We provide display rack solutions for mobile accessory shops, including wall-mounted racks, display shelving and suitable counter arrangements. The layout can be customised to display mobile covers, chargers, cables, earphones and other accessories.",
   },
   {
     question: "How long before opening should I order racks?",
     answer:
-      "Ideally about 30 days ahead, before electrical work starts. We can do faster fits when needed: [X] days from approval.",
+      "We recommend planning your rack requirements around 2–4 weeks before your store opening. This allows sufficient time for site measurements, layout planning, manufacturing, delivery and installation. Actual timelines depend on the order size and product availability.",
   },
   {
     question: "What is your contact number in Noida?",
     answer:
-      "Call or WhatsApp +91 [number], [Mon–Sat, 9:30 am – 7 pm].",
+      "Contact our sales team by phone or WhatsApp for supermarket rack pricing, product details, customised layouts and installation enquiries in Noida and Greater Noida. Our team will help you plan your store shelving requirements and request a quotation.",
   },
 ];
+
 
 
 function FAQItem({ item, index, isOpen, onToggle }) {

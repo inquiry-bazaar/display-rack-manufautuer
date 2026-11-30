@@ -61,7 +61,7 @@ function ProductCard({ category, index }) {
                 </div>
 
                 {/* Top Right Arrow */}
-                <div className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-primary transition-all duration-300 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-white">
+                <div className="md:absolute hidden right-4 md:right-4 top-4 z-10  h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-primary transition-all duration-300 group-hover:rotate-45 group-hover:border-secondary group-hover:bg-secondary group-hover:text-white">
                     <ArrowUpRight size={20} />
                 </div>
 

@@ -970,7 +970,7 @@ export default function ProductPage({
                                                 return (
                                                     <div
                                                         key={index}
-                                                        className="group flex items-start gap-4 rounded-xl border border-border bg-surface p-5 transition-all duration-300 hover:border-secondary/40 hover:bg-white hover:shadow-sm"
+                                                        className="group flex items-start gap-4 rounded-xl border border-border bg-surface p-4 md:p-5 transition-all duration-300 hover:border-secondary/40 hover:bg-white hover:shadow-sm"
                                                     >
                                                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white text-secondary transition-colors group-hover:bg-secondary group-hover:text-white">
 
@@ -1162,7 +1162,7 @@ export default function ProductPage({
                                                 Display Rack Solutions
                                             </span>
 
-                                            <h3 className="font-heading text-base font-extrabold leading-relaxed text-primary transition-colors group-hover:text-secondary">
+                                            <h3 className="font-heading text-lg font-extrabold leading-relaxed text-primary transition-colors group-hover:text-secondary">
                                                 {item.name}
                                             </h3>
 

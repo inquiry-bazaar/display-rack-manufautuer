@@ -59,7 +59,7 @@ function ImageCard({ image, className = "" }) {
   return (
     <div
       data-why-image
-      className={`group relative h-[320px] overflow-hidden rounded-[20px] bg-[#E8EEF3] sm:h-[370px] lg:h-[300px] ${className}`}
+      className={`group relative h-[250px] overflow-hidden rounded-[20px] bg-[#E8EEF3] sm:h-[370px] lg:h-[300px] ${className}`}
     >
       <Image
         src={image.src}
@@ -89,14 +89,15 @@ function FeatureCard({ benefit, className = "" }) {
   return (
     <div
       data-why-feature
-      className={`group relative flex h-[320px] flex-col justify-between overflow-hidden rounded-[20px] bg-[#F3F5F7] p-7 sm:h-[370px] sm:p-8 lg:h-[300px] lg:p-9 ${className}`}
+      className={`group relative flex h-auto min-h-[230px] flex-col justify-start gap-6 overflow-hidden rounded-[20px] bg-[#F3F5F7] p-5 sm:min-h-[370px] sm:justify-between sm:gap-0 sm:p-8 lg:h-[300px] lg:min-h-0 lg:p-9 ${className}`}
     >
+      {/* Icon and number */}
       <div className="flex items-start justify-between">
         <div
           data-feature-icon
-          className="flex h-14 w-14 items-center justify-center rounded-[14px] bg-secondary/10 text-secondary"
+          className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-secondary/10 text-secondary sm:h-14 sm:w-14"
         >
-          <Icon size={27} strokeWidth={1.8} />
+          <Icon size={25} strokeWidth={1.8} />
         </div>
 
         <span className="text-sm font-semibold text-primary/30">
@@ -104,17 +105,18 @@ function FeatureCard({ benefit, className = "" }) {
         </span>
       </div>
 
+      {/* Content */}
       <div className="relative z-10">
         <h3
           data-feature-title
-          className="max-w-[330px] font-heading text-[clamp(1.6rem,2.2vw,2.15rem)] font-bold leading-[1.13] tracking-[-0.045em] text-primary"
+          className="max-w-[330px] mt-0 md:mt-3 font-heading text-[clamp(1.45rem,2.5vw,2.15rem)] font-bold leading-[1.13] tracking-[-0.045em] text-primary"
         >
           {benefit.title}
         </h3>
 
         <p
           data-feature-description
-          className="mt-5 max-w-[350px] text-sm leading-[1.85] text-muted"
+          className="mt-3 max-w-[350px] text-[13px] leading-[1.7] text-muted sm:mt-5 sm:text-sm sm:leading-[1.85]"
         >
           {benefit.description}
         </p>
@@ -154,9 +156,7 @@ export default function WhyChooseUs() {
         },
       });
 
-
       // Pin the Why Choose Us section while the middle column moves
-      // Pin the grid 20px from the top
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 1024px)", () => {
@@ -165,7 +165,7 @@ export default function WhyChooseUs() {
 
         if (!grid || !middle) return;
 
-        const NAVBAR_HEIGHT = 100; // Change to your actual sticky navbar height
+        const NAVBAR_HEIGHT = 100;
         const TOP_GAP = 20;
 
         gsap.fromTo(
@@ -176,16 +176,11 @@ export default function WhyChooseUs() {
             ease: "none",
             scrollTrigger: {
               trigger: grid,
-
-              // Pin below navbar + 20px
               start: () => `top top+=${NAVBAR_HEIGHT + TOP_GAP}`,
-
               end: "+=450",
-
               pin: grid,
               pinSpacing: true,
               scrub: 1,
-
               anticipatePin: 1,
               invalidateOnRefresh: true,
             },
@@ -275,12 +270,14 @@ export default function WhyChooseUs() {
   );
 
   return (
-    <section ref={sectionRef} id="why-choose-us"
-      className="relative bg-white py-10 sm:py-12 lg:py-15 border border-gray-200"
+    <section
+      ref={sectionRef}
+      id="why-choose-us"
+      className="relative border border-gray-200 bg-white py-8 sm:py-12 lg:py-15"
     >
       <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
         {/* Heading */}
-        <div className="mb-10 grid items-end gap-8 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
+        <div className="mb-10 grid items-end gap-5 lg:grid-cols-[1.3fr_0.7fr] lg:gap-20">
           <div data-why-heading>
             <div className="mb-2 flex items-center gap-3">
               <span className="h-[2px] w-10 bg-secondary" />
@@ -310,11 +307,12 @@ export default function WhyChooseUs() {
         </div>
 
         {/* Staggered three-column grid */}
-        <div data-why-grid
-          className="relative grid grid-cols-1 items-start gap-5 bg-white sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+        <div
+          data-why-grid
+          className="relative grid grid-cols-1 items-start gap-4 bg-white sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6"
         >
           {/* LEFT COLUMN */}
-          <div className="flex flex-col gap-5 lg:gap-6">
+          <div className="flex flex-col gap-4 sm:gap-5 lg:gap-6">
             <ImageCard image={photos[0]} />
             <FeatureCard benefit={benefits[1]} />
           </div>
@@ -322,14 +320,14 @@ export default function WhyChooseUs() {
           {/* MIDDLE COLUMN */}
           <div
             data-why-middle
-            className="relative z-10 flex flex-col gap-5 will-change-transform lg:gap-6"
+            className="relative z-10 flex flex-col gap-4 will-change-transform sm:gap-5 lg:gap-6"
           >
             <FeatureCard benefit={benefits[0]} />
             <ImageCard image={photos[2]} />
           </div>
 
           {/* RIGHT COLUMN */}
-          <div className="flex flex-col gap-5 sm:col-span-2 lg:col-span-1 lg:gap-6">
+          <div className="flex flex-col gap-4 sm:col-span-2 sm:gap-5 lg:col-span-1 lg:gap-6">
             <ImageCard image={photos[1]} />
             <FeatureCard benefit={benefits[2]} />
           </div>

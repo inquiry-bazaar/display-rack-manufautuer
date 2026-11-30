@@ -344,7 +344,8 @@ export default function Navbar() {
                     onMouseEnter={openProducts}
                     onMouseLeave={closeProducts}
                   >
-                    <button
+                    <Link
+                    href="/our-products"
                       type="button"
                       onClick={() => setProductsOpen((prev) => !prev)}
                       onFocus={openProducts}
@@ -362,7 +363,7 @@ export default function Navbar() {
                         className={`transition-transform duration-300 ${productsOpen ? "rotate-180" : ""
                           }`}
                       />
-                    </button>
+                    </Link>
 
                     <span
                       className={`absolute bottom-4 left-0 h-[2px] bg-secondary transition-all duration-300 ${productsOpen ? "w-full" : "w-0"
@@ -437,7 +438,7 @@ export default function Navbar() {
               aria-label="Contact on WhatsApp"
               className="flex h-10 w-10 items-center justify-center rounded-lg border border-border text-[#25D366] transition-colors hover:bg-surface"
             >
-              <FaWhatsapp size={21} />
+              <FaWhatsapp size={30} />
             </a>
 
             <button
