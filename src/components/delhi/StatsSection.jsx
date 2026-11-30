@@ -119,7 +119,7 @@ export default function StatsSection() {
                   delay: index * 0.13,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex min-w-0 flex-col items-start px-4 py-7 sm:px-7 sm:py-9 lg:px-8 xl:px-10"
+                className="group flex min-w-0 flex-col items-start px-4 py-7 sm:px-5 sm:py-9 lg:px-4fix xl:px-10"
               >
 
                 {/* Number + Icon */}
