@@ -89,7 +89,7 @@ const cardVariants = {
 
 export default function GurugramStoreTypes() {
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#fbfcff] px-4 py-14 sm:px-6 lg:px-9 lg:py-16">
+    <section className="relative isolate w-full overflow-hidden bg-[#fbfcff] px-4 py-7 sm:px-6 lg:px-9 lg:py-16">
 
       {/* BACKGROUND DECORATIONS */}
 
@@ -139,7 +139,7 @@ export default function GurugramStoreTypes() {
 
             {/* TITLE */}
 
-            <h2 className="max-w-[1150px] text-[34px] font-extrabold leading-[1.12] tracking-tight text-[#102443] sm:text-4xl md:text-5xl lg:text-[55px]">
+            <h2 className="max-w-[1150px] text-2xl font-extrabold leading-[1.12] tracking-tight text-[#102443] sm:text-4xl md:text-5xl lg:text-[55px]">
 
               Racks for the Way{" "}
               <span className="text-[#f4510b]">
@@ -150,11 +150,11 @@ export default function GurugramStoreTypes() {
 
             {/* ORANGE UNDERLINE */}
 
-            <div className="mt-3 h-[7px] w-[98px] rounded-full bg-[#ff6900]" />
+            <div className="mt-3 h-[5px] md:h-[7px] max-w-[68px] md:max-w-[900px] rounded-full bg-[#ff6900]" />
 
             {/* DESCRIPTION */}
 
-            <p className="mt-3 max-w-[950px] text-base leading-[1.6] text-[#354960] sm:text-lg lg:text-[21px]">
+            <p className="mt-5 md:mt-3 max-w-[950px] text-sm md:leading-[1.6] text-[#354960] sm:text-lg lg:text-[21px]">
               Gurugram's retail runs from gated-society stores to premium high streets and dark stores.
               <br className="hidden lg:block" />
               Each needs a different rack plan.
@@ -232,7 +232,7 @@ export default function GurugramStoreTypes() {
 
                   {/* DESCRIPTION */}
 
-                  <p className="flex-1 text-[16px] leading-[1.55] text-[#182b43] sm:text-[15px]">
+                  <p className="flex-1 text-[16px] md:leading-[1.55] text-[#182b43] sm:text-[15px]">
                     {store.description}
                   </p>
 
@@ -248,7 +248,7 @@ export default function GurugramStoreTypes() {
                       
                       </span>{" "}
 
-                      <span className="font-medium">
+                      <span className="font-medium text-sm">
                         {store.usually}
                       </span>
 

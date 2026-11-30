@@ -76,13 +76,13 @@ const cardAnimation = {
 
 export default function GurugramProjects() {
   return (
-    <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+    <section className="relative overflow-hidden bg-white px-5 py-8 sm:px-8 md:py-14">
 
       <div className="mx-auto max-w-[1650px]">
 
         {/* HEADER */}
 
-        <div className="mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
+        <div className="mb-8 md:mb-10 flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
 
           <div>
             <motion.div
@@ -103,7 +103,7 @@ export default function GurugramProjects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="text-[36px] font-extrabold leading-tight tracking-tight text-[#10213e] sm:text-5xl "
+              className="text-3xl font-extrabold leading-tight tracking-tight text-[#10213e] sm:text-5xl "
             >
               Stores We’ve Fitted in Gurugram
             </motion.h2>
@@ -118,7 +118,7 @@ export default function GurugramProjects() {
             viewport={{ once: true }}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
-            className="inline-flex shrink-0 items-center justify-center gap-5 self-start rounded-full border-[1.5px] border-[#10213e] px-5 py-4 text-base font-bold text-[#10213e] transition-all duration-300 hover:bg-[#10213e] hover:text-white sm:self-center"
+            className="inline-flex shrink-0 items-center justify-center gap-5 self-start rounded-full border-[1.5px] border-[#10213e] px-5 py-4 text-sm md:text-base font-bold text-[#10213e] transition-all duration-300 hover:bg-[#10213e] hover:text-white sm:self-center"
           >
             View All Projects
             <FaArrowRight />
@@ -162,7 +162,7 @@ export default function GurugramProjects() {
 
               {/* CARD CONTENT */}
 
-              <div className="p-6 sm:p-5">
+              <div className="p-4 sm:p-5">
 
                 {/* CATEGORY */}
 

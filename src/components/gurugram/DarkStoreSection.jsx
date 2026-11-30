@@ -12,7 +12,7 @@ import {
 const features = [
   {
     icon: FaLayerGroup,
-    title: "Heavy-duty bays rated up to [X kg] per shelf",
+    title: "Heavy-duty bays rated up to 10 kg per shelf",
     description: "For bulk staples and beverages",
   },
   {
@@ -406,7 +406,7 @@ function WarehouseSVG() {
 
 export default function DarkStoreSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#081729] px-5 py-14 text-white sm:px-8 lg:px-12 lg:py-16">
+    <section className="relative isolate overflow-hidden bg-[#081729] px-5 py-8 text-white sm:px-8 lg:px-12 lg:py-16">
 
       {/* Background decoration */}
 
@@ -438,7 +438,7 @@ export default function DarkStoreSection() {
 
           {/* Main heading */}
 
-          <h2 className="max-w-[700px] text-[39px] font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl ">
+          <h2 className="max-w-[700px] text-2xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl ">
 
             Dark Store Racks in Gurugram, Ready in{" "}
 
@@ -469,7 +469,7 @@ export default function DarkStoreSection() {
 
           {/* Description */}
 
-          <p className="mt-10 max-w-[650px] text-sm leading-[1.65] text-[#cbd5e1] sm:text-base">
+          <p className="mt-10 max-w-[650px] text-sm md:leading-[1.65] text-[#cbd5e1] sm:text-base">
             A quick-commerce dark store earns money only once it's live.
             We plan the racking around picking speed and fit it fast,
             so you can start taking orders sooner.
@@ -497,7 +497,7 @@ export default function DarkStoreSection() {
 
                   {/* Icon box */}
 
-                  <div className="flex h-[74px] w-[74px] shrink-0 items-center justify-center rounded-[17px] border border-[#29415b] bg-[#15283d] transition-all duration-300 group-hover:border-[#ff9200] group-hover:bg-[#1d344d]">
+                  <div className="flex h-[70px] w-[70px] md:h-[74px] md:w-[74px] shrink-0 items-center justify-center rounded-[17px] border border-[#29415b] bg-[#15283d] transition-all duration-300 group-hover:border-[#ff9200] group-hover:bg-[#1d344d]">
 
                     <Icon className="text-[34px] text-[#ff9800]" />
 
@@ -547,7 +547,7 @@ export default function DarkStoreSection() {
 
             <div className="mx-auto mt-4 flex min-h-[55px] max-w-[820px] items-center justify-center rounded-full border border-[#3c5874] bg-[#1b3048] px-4 py-3 text-center">
 
-              <p className="text-xs font-medium leading-relaxed text-[#f1f5f9] sm:text-base">
+              <p className="text-sm font-medium leading-relaxed text-[#f1f5f9] sm:text-base">
                 Sample dark store plan: rack rows A–D with one continuous picking route
               </p>
 

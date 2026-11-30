@@ -139,7 +139,7 @@ function GurugramSkyline() {
 
 export default function GurugramPlanningGuide() {
   return (
-    <section className="relative overflow-hidden bg-white px-5 py-14 sm:px-8 lg:px-12 lg:py-20">
+    <section className="relative overflow-hidden bg-white px-5 py-8 sm:px-8 md:px-12 md:py-20">
 
       <div className="mx-auto max-w-[1700px]">
 
@@ -169,7 +169,7 @@ export default function GurugramPlanningGuide() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="text-[42px] font-extrabold leading-[1.08] tracking-tight text-[#10213e] sm:text-5xl "
+              className="text-3xl font-extrabold leading-[1.08] tracking-tight text-[#10213e] sm:text-5xl "
             >
               Planning Racks for a
 
@@ -185,7 +185,7 @@ export default function GurugramPlanningGuide() {
               whileInView={{ width: 260 }}
               viewport={{ once: true }}
               transition={{ duration: 1, delay: 0.3 }}
-              className="mt-4 h-[6px] max-w-[260px] rounded-full bg-[#ff6900]"
+              className="mt-4  md:mt-2 h-[6px] max-w-[220px]  rounded-full bg-[#ff6900]"
             />
           </div>
 
@@ -223,7 +223,7 @@ export default function GurugramPlanningGuide() {
                   y: -7,
                   transition: { duration: 0.3 },
                 }}
-                className="group relative flex  flex-col overflow-hidden rounded-[30px] border border-[#e1e7ef] bg-white p-7 shadow-[0_8px_18px_rgba(16,33,62,0.07)] transition-shadow duration-300 hover:shadow-[0_18px_35px_rgba(16,33,62,0.12)] sm:p-5"
+                className="group relative flex  flex-col overflow-hidden rounded-[30px] border border-[#e1e7ef] bg-white p-5 shadow-[0_8px_18px_rgba(16,33,62,0.07)] transition-shadow duration-300 hover:shadow-[0_18px_35px_rgba(16,33,62,0.12)] sm:p-5"
               >
 
                 {/* Bottom orange corner */}
@@ -233,13 +233,13 @@ export default function GurugramPlanningGuide() {
 
                 <div className="relative z-10 flex h-[98px] w-[98px] max-w-full items-center justify-center rounded-[24px] bg-[#fff3eb] transition-all duration-500 group-hover:bg-[#ffeadc]">
 
-                  <Icon className="text-[22px] md:text-[48px] text-[#ff7200] transition-transform duration-500 group-hover:scale-110" />
+                  <Icon className="text-[52px] md:text-[48px] text-[#ff7200] transition-transform duration-500 group-hover:scale-110" />
 
                 </div>
 
                 {/* Title */}
 
-                <h3 className="relative z-10 mt-7 text-[25px] font-extrabold leading-[1.25] tracking-tight text-[#10213e] sm:text-[22px]">
+                <h3 className="relative z-10 mt-4 md:mt-7 text-[25px] font-extrabold leading-[1.25] tracking-tight text-[#10213e] sm:text-[22px]">
                   {item.title}
                 </h3>
 
@@ -249,7 +249,7 @@ export default function GurugramPlanningGuide() {
 
                 {/* Description */}
 
-                <p className="relative z-10 mt-7 text-[17px] font-medium leading-[1.65] text-[#354967] sm:text-[16px]">
+                <p className="relative z-10 mt-5  md:mt-7 text-[16px] font-medium md:leading-[1.65] text-[#354967] sm:text-[16px]">
                   {item.description}
                 </p>
 

@@ -111,7 +111,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
       <div className="pointer-events-none absolute -left-40 top-1/4 -z-10 h-[450px] w-[450px] rounded-full bg-[#F58220]/10 blur-[130px]" />
 
-      <div className="relative mx-auto grid min-h-[780px] max-w-[1800px] grid-cols-1 items-center gap-12 px-5 py-12 sm:px-8 lg:min-h-[850px] lg:grid-cols-[1.2fr_0.9fr] lg:gap-10 lg:px-12 lg:py-14">
+      <div className="relative mx-auto grid min-h-[780px] max-w-[1800px] grid-cols-1 items-center gap-8 px-5 py-12 sm:px-8 lg:min-h-[850px] lg:grid-cols-[1.2fr_0.9fr] lg:gap-10 lg:px-12 lg:py-14">
 
         {/* LEFT CONTENT */}
 
@@ -126,11 +126,11 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             className="mb-7 inline-flex items-center gap-3 rounded-full border border-white/10 bg-white/10 px-4 py-2 backdrop-blur-md sm:px-5 sm:py-3"
           >
             <MapPin
-              size={22}
-              className="shrink-0 fill-[#FF8700] text-[#FF8700]"
+             
+              className="shrink-0 text-2xl fill-[#FF8700] text-[#FF8700]"
             />
 
-            <span className="text-sm font-bold text-white sm:text-sm">
+            <span className="text-xs font-bold text-white sm:text-sm">
               Serving Gurugram (Gurgaon), Sohna & Manesar
             </span>
           </motion.div>
@@ -141,7 +141,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             initial={{ opacity: 0, y: 35 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="max-w-[780px] text-[23px] font-extrabold leading-[1.04] tracking-[-2px] sm:text-5xl "
+            className="max-w-[780px] text-4xl font-extrabold leading-[1.04] tracking-[-2px] sm:text-5xl "
           >
             Supermarket Rack
             <br />
@@ -175,7 +175,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-9 max-w-[670px] text-base leading-[1.65] text-white/85 sm:text-xl "
+            className="mt-9 max-w-[670px] text-base md:leading-[1.65] text-white/85 sm:text-xl "
           >
             Premium-finish racks for society stores, supermarkets
             and quick-commerce dark stores, made in our own
@@ -188,7 +188,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="mt-8 grid grid-cols-2 gap-y-7 sm:grid-cols-4 sm:gap-0"
+            className="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-0"
           >
             {benefits.map((item, index) => {
               const Icon = item.icon;
@@ -202,11 +202,11 @@ Please arrange a free site visit and share the rack layout and quotation.`;
                       : ""
                   }`}
                 >
-                  <div className="mb-3 flex h-[76px] w-[76px] items-center justify-center rounded-[19px] border border-white/20 bg-white/[0.07] backdrop-blur-sm">
+                  <div className="mb-3 flex h-[50px] w-[50px] md:h-[76px] md:w-[76px] items-center justify-center rounded-[19px] border border-white/20 bg-white/[0.07] backdrop-blur-sm">
                     <Icon
-                      size={49}
+                      
                       strokeWidth={2.3}
-                      className="text-[#FF8700]"
+                      className="text-[#FF8700] size-10 "
                     />
                   </div>
 
@@ -226,7 +226,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-9 flex flex-col items-center justify-center gap-4 rounded-[20px] border border-white/70 bg-white/[0.08] px-4 py-4 backdrop-blur-md sm:flex-row sm:gap-7 lg:mt-12"
+            className="mt-6 md:mt-9 flex flex-col items-center justify-center gap-4 rounded-[20px] border border-white/70 bg-white/[0.08] px-4 py-4 backdrop-blur-md sm:flex-row sm:gap-7 lg:mt-12"
           >
             <div className="flex items-center gap-3">
               <Star
@@ -270,7 +270,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
           {/* FORM HEADER */}
 
-          <div className="relative overflow-hidden bg-[#08243A] px-6 py-6 sm:px-8 sm:py-7">
+          <div className="relative overflow-hidden bg-[#08243A] px-6 py-4 sm:px-8 sm:py-7">
 
             {/* Orange corner */}
 
@@ -299,7 +299,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
           <form
             onSubmit={handleSubmit}
-            className="space-y-4 px-6 py-6 sm:space-y-5 sm:px-8 sm:py-7"
+            className="space-y-3 md:space-y-4 p-5 sm:space-y-5 sm:px-8 sm:py-7"
           >
 
             {/* NAME */}
@@ -445,7 +445,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
             <button
               type="submit"
-              className="group flex min-h-[68px] w-full items-center justify-center gap-3 rounded-[15px] bg-gradient-to-r from-[#FF6500] to-[#FF7900] px-4 py-4 text-center text-base font-extrabold text-white shadow-lg shadow-orange-500/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/25 sm:text-xl"
+              className="group flex  w-full items-center justify-center gap-3 rounded-[15px] bg-gradient-to-r from-[#FF6500] to-[#FF7900] px-4 py-3 text-center text-sm font-extrabold text-white shadow-lg shadow-orange-500/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-500/25 sm:text-xl"
             >
               <MessageCircle
                 size={32}

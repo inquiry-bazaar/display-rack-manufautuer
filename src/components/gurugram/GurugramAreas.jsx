@@ -69,13 +69,13 @@ const cardVariants = {
 
 export default function GurugramAreas() {
   return (
-    <section className="relative overflow-hidden bg-white px-5 py-16 sm:px-8 sm:py-12">
+    <section className="relative overflow-hidden bg-white px-5 py-8 sm:px-8 sm:py-12">
 
       <div className="relative z-10 mx-auto max-w-[1700px]">
 
         {/* HEADER */}
 
-        <div className="mb-12 grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="mb-6 md:mb-12 grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
 
           {/* LEFT HEADING */}
 
@@ -99,7 +99,7 @@ export default function GurugramAreas() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
-              className="text-[37px] font-extrabold leading-[1.12] tracking-tight text-[#10213e] sm:text-4xl "
+              className="text-3xl font-extrabold leading-[1.12] tracking-tight text-[#10213e] sm:text-4xl "
             >
               Supermarket Racks Across
 
@@ -141,9 +141,9 @@ export default function GurugramAreas() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.7 }}
-            className="border-l-[2px] border-[#142a49] pl-6 sm:pl-5 "
+            className="border-l-[2px] border-[#142a49] pl-4 sm:pl-5 "
           >
-            <p className="max-w-[600px] text-base font-medium leading-[1.6] text-[#354967] sm:text-[17px]">
+            <p className="max-w-[600px] text-sm font-medium leading-[1.6] text-[#354967] sm:text-[17px]">
               We supply and install supermarket racks across key Gurugram
               locations — from premium markets to industrial hubs.
             </p>
@@ -172,7 +172,7 @@ export default function GurugramAreas() {
                   y: -7,
                   transition: { duration: 0.3 },
                 }}
-                className="group relative flex  items-center overflow-hidden rounded-[30px] border border-[#dce3ec] bg-white p-5 shadow-[0_5px_15px_rgba(20,40,70,0.025)] transition-shadow duration-300 hover:shadow-[0_15px_35px_rgba(20,40,70,0.10)]  sm:p-5"
+                className="group relative flex  items-center overflow-hidden rounded-[30px] border border-[#dce3ec] bg-white p-4 shadow-[0_5px_15px_rgba(20,40,70,0.025)] transition-shadow duration-300 hover:shadow-[0_15px_35px_rgba(20,40,70,0.10)]  sm:p-5"
               >
 
                 {/* BOTTOM RIGHT ORANGE ACCENT */}
@@ -183,10 +183,10 @@ export default function GurugramAreas() {
 
                 {/* ICON BOX */}
 
-                <div className="relative z-10 flex h-[100px] w-[100px] shrink-0 items-center justify-center rounded-[24px] bg-[#fff3eb] transition-all duration-300 group-hover:bg-[#ffeadc] sm:h-[72px] sm:w-[72px]">
+                <div className="relative z-10 flex h-[80px] w-[80px] shrink-0 items-center justify-center rounded-[24px] bg-[#fff3eb] transition-all duration-300 group-hover:bg-[#ffeadc] sm:h-[72px] sm:w-[72px]">
 
                   <Icon
-                    className="text-[25px] text-[#f66b08] transition-transform duration-500 group-hover:scale-110 sm:text-[35px]"
+                    className="text-[45px] text-[#f66b08] transition-transform duration-500 group-hover:scale-110 sm:text-[35px]"
                   />
 
                 </div>

@@ -72,7 +72,7 @@ export default function PremiumFinishes() {
   )}`;
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#fcfcfd] px-4 py-12 sm:px-6 lg:px-10 lg:py-16">
+    <section className="relative isolate overflow-hidden bg-[#fcfcfd] px-4 py-6 sm:px-6 lg:px-10 lg:py-16">
 
       {/* Background decoration */}
 
@@ -110,7 +110,7 @@ export default function PremiumFinishes() {
 
             {/* Heading */}
 
-            <h2 className="max-w-[800px] text-[18px] font-extrabold leading-[1.1] tracking-tight text-[#102443] sm:text-5xl">
+            <h2 className="max-w-[800px] text-2xl font-extrabold leading-[1.1] tracking-tight text-[#102443] sm:text-5xl">
 
               Premium Finishes for
 
@@ -122,11 +122,11 @@ export default function PremiumFinishes() {
 
             {/* Underline */}
 
-            <div className="mt-4 h-[7px] w-[105px] rounded-full bg-[#ff6900]" />
+            <div className="mt-2 md:mt-4 h-[5px] max-w-[190px] md:h-[7px] md:max-w-[385px] rounded-full bg-[#ff6900]" />
 
             {/* Description */}
 
-            <p className="mt-6 max-w-[810px] text-sm leading-[1.65] text-[#354960] sm:text-lg ">
+            <p className="mt-6 max-w-[810px] text-sm md:leading-[1.65] text-[#354960] sm:text-lg ">
               Same strong MS steel, finished to match your store's interiors.
               Matte shades also hide fingerprints and glare under bright shop lighting.
             </p>
@@ -139,10 +139,10 @@ export default function PremiumFinishes() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.035, y: -3 }}
               whileTap={{ scale: 0.97 }}
-              className="mt-7 inline-flex min-h-[70px] items-center justify-center gap-3 rounded-[20px] bg-[#ff6500] px-6 py-4 text-base font-extrabold text-white shadow-[0_10px_25px_rgba(255,101,0,0.18)] transition-colors hover:bg-[#e95700] sm:px-8 sm:text-lg"
+              className="mt-7 inline-flex items-center justify-center gap-3 rounded-[20px] bg-[#ff6500] px-6 py-4 text-sm font-extrabold text-white shadow-[0_10px_25px_rgba(255,101,0,0.18)] transition-colors hover:bg-[#e95700] sm:px-8 sm:text-lg"
             >
 
-              <FaWhatsapp className="text-[15px] md:text-[32px]" />
+              <FaWhatsapp className="text-[25px] md:text-[32px]" />
 
               <span>
                 See Finish Samples on WhatsApp
@@ -189,7 +189,7 @@ export default function PremiumFinishes() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.1 }}
-          className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-5 "
+          className="grid grid-cols-2 mt-4 gap-3 sm:grid-cols-4 sm:gap-5 "
         >
 
           {finishes.map((item, index) => (
@@ -219,7 +219,7 @@ export default function PremiumFinishes() {
 
               {/* Card Label */}
 
-              <div className="flex min-h-[78px] items-center gap-3 px-3 py-3 sm:min-h-[88px] sm:px-4">
+              <div className="flex  items-center gap-3 px-3 py-3 sm:min-h-[88px] sm:px-4">
 
                 {/* Color Swatches */}
 
