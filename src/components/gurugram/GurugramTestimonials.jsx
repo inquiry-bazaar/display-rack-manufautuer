@@ -245,11 +245,10 @@ export default function GurugramTestimonials() {
                 }}
               >
                 <div
-                  className={`relative h-full overflow-hidden rounded-[22px] bg-[#24405A] ${
-                    isCenter
+                  className={`relative h-full overflow-hidden rounded-[22px] bg-[#24405A] ${isCenter
                       ? "shadow-[0_35px_80px_-30px_rgba(0,0,0,0.55)]"
                       : "cursor-pointer"
-                  }`}
+                    }`}
                 >
                   {/* Project Image */}
 
@@ -266,11 +265,10 @@ export default function GurugramTestimonials() {
                   {/* Review Overlay */}
 
                   <div
-                    className={`absolute bottom-4 left-4 right-4 rounded-[17px] bg-[#F58220] p-5 shadow-xl transition-all duration-500 sm:bottom-5 sm:left-5 sm:right-5 sm:p-7 ${
-                      isCenter
+                    className={`absolute bottom-4 left-4 right-4 rounded-[17px] bg-[#F58220] p-5 shadow-xl transition-all duration-500 sm:bottom-5 sm:left-5 sm:right-5 sm:p-7 ${isCenter
                         ? "translate-y-0 opacity-100"
                         : "translate-y-6 opacity-0"
-                    }`}
+                      }`}
                   >
                     <div className="mb-3 flex items-center justify-between gap-3">
                       <span className="text-[10px] font-bold uppercase tracking-[0.17em] text-white/85">
@@ -330,11 +328,10 @@ export default function GurugramTestimonials() {
                 aria-current={
                   active === index ? "true" : undefined
                 }
-                className={`h-2 rounded-full transition-all duration-500 ${
-                  active === index
+                className={`h-2 rounded-full transition-all duration-500 ${active === index
                     ? "w-9 bg-secondary"
                     : "w-2 bg-white/35"
-                }`}
+                  }`}
               />
             ))}
           </div>
