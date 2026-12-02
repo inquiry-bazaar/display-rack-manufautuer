@@ -181,6 +181,15 @@ export default function YoutubeShorts() {
                     loop={true}
                     speed={650}
                     grabCursor={true}
+                    allowTouchMove={true}
+                    simulateTouch={true}
+                    touchStartPreventDefault={false}
+                    touchMoveStopPropagation={false}
+                    threshold={5}
+                    resistanceRatio={0.85}
+                    touchAngle={45}
+                    preventClicks={true}
+                    preventClicksPropagation={true}
                     slideToClickedSlide={false}
                     watchSlidesProgress={true}
                     keyboard={{
@@ -232,8 +241,8 @@ export default function YoutubeShorts() {
 
                                 <div
                                     className={`group relative aspect-[9/16] w-full overflow-hidden rounded-[20px] border-[3px] bg-primary transition-all duration-500 sm:rounded-[24px] ${isActive
-                                            ? "border-secondary shadow-[0_15px_35px_rgba(245,130,32,0.18)]"
-                                            : "border-white shadow-[0_10px_30px_rgba(16,42,67,0.12)]"
+                                        ? "border-secondary shadow-[0_15px_35px_rgba(245,130,32,0.18)]"
+                                        : "border-white shadow-[0_10px_30px_rgba(16,42,67,0.12)]"
                                         }`}
                                 >
 
@@ -244,7 +253,7 @@ export default function YoutubeShorts() {
                                         <iframe
                                             src={videoUrl}
                                             title={video.title}
-                                            className="absolute inset-0 h-full w-full border-0"
+                                            className="pointer-events-none absolute inset-0 h-full w-full border-0"
                                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                             referrerPolicy="strict-origin-when-cross-origin"
                                             allowFullScreen
@@ -375,8 +384,8 @@ export default function YoutubeShorts() {
                                     : undefined
                             }
                             className={`h-2 rounded-full transition-all duration-500 ${activeIndex === index
-                                    ? "w-8 bg-secondary"
-                                    : "w-2 bg-primary/20 hover:bg-secondary/60"
+                                ? "w-8 bg-secondary"
+                                : "w-2 bg-primary/20 hover:bg-secondary/60"
                                 }`}
                         />
                     ))}

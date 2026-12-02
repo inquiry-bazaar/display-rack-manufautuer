@@ -305,12 +305,12 @@ export default function Navbar() {
 
       {/* ================= MAIN NAVBAR ================= */}
       <div className="relative border-b border-border bg-white">
-        <div className="mx-auto flex h-[76px] max-w-[1500px] items-center justify-between gap-5 px-5 sm:px-8 lg:px-12">
+        <div className="mx-auto flex h-[76px] max-w-[1500px] items-center justify-between gap-5 px-2 sm:px-8 lg:px-12">
 
           {/* Logo */}
           <Link
             href="/"
-            className="nav-logo group flex shrink-0 items-center gap-3"
+            className="nav-logo group flex shrink-0 items-center sm:gap-3 gap-1"
             onClick={() => setMenuOpen(false)}
           >
             {/* Logo icon */}
@@ -319,15 +319,15 @@ export default function Navbar() {
             </div>
 
             {/* Logo text */}
-            {/* <div className="sm:flex hidden flex-col">
-              <span className="font-heading text-[19px] font-extrabold leading-tight tracking-[-0.045em] text-primary sm:text-[21px]">
+            <div className="flex flex-col">
+              <span className="font-heading text-base font-extrabold leading-tight tracking-[-0.045em] text-primary sm:text-lg">
                 Arya Insulation Pvt. Ltd.
               </span>
 
-              <span className="mt-0.5 text-[10px] font-medium tracking-[0.01em] text-muted sm:text-[11px]">
+              <span className="mt-0.5 font-medium tracking-[0.01em] text-muted text-[10px]">
                 Supermarket & Display Racks
               </span>
-            </div> */}
+            </div>
           </Link>
 
           {/* Desktop navigation */}
