@@ -12,7 +12,7 @@ import {
 
 const stats = [
   {
-    value: 10,
+    value: 15,
     suffix: "+",
     label: "Years of Experience",
     icon: CalendarDays,
