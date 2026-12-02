@@ -219,12 +219,12 @@ export default function ProjectsGallery() {
 
                 // The previous card scales down as the next card
                 // scrolls upward and overlaps it.
+                // Previous card smoothly scales down without darkening.
                 if (index < cards.length - 1) {
                     const nextCard = cards[index + 1];
 
                     gsap.to(card.firstElementChild, {
-                        scale: 0.955,
-                        filter: "brightness(0.78)",
+                        scale: 0.97,
                         transformOrigin: "center top",
                         ease: "none",
                         scrollTrigger: {
