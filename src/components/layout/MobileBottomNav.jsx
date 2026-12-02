@@ -10,6 +10,7 @@ import {
   Mail,
   PhoneCall,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const navItems = [
   {
@@ -29,9 +30,10 @@ const navItems = [
     featured: true,
   },
   {
-    name: "Contact",
-    href: "/contact-us",
-    icon: Mail,
+    name: "Whatsapp",
+    href: "https://wa.me/918587901795",
+    icon: FaWhatsapp,
+    external: true,
   },
   {
     name: "Call Us",
@@ -49,7 +51,7 @@ export default function MobileBottomNav() {
       className="md:hidden fixed bottom-0 left-0 z-[9999] w-full"
       aria-label="Mobile navigation"
     >
-      <div className="relative flex h-[76px] items-center justify-between border border-white/80 bg-white/95 px-2 shadow-[0_-5px_35px_rgba(15,35,75,0.12)] backdrop-blur-xl">
+      <div className="relative flex h-[70px] items-center justify-between border border-white/80 bg-white/95 px-2 shadow-[0_-5px_35px_rgba(15,35,75,0.12)] backdrop-blur-xl">
 
         {navItems.map((item) => {
           const Icon = item.icon;
