@@ -20,7 +20,7 @@ gsap.registerPlugin(ScrollTrigger);
 // Replace these example numbers with your verified company figures.
 const stats = [
     { value: 15, suffix: "+", label: "Years of Experience" },
-    { value: 500, suffix: "+", label: "Projects Delivered" },
+    { value: 5000, suffix: "+", label: "Projects Delivered" },
     { value: 100, suffix: "%", label: "Quality Focus" },
 ];
 

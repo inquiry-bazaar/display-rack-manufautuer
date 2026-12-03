@@ -342,7 +342,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             delay: 0.2,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative z-20 mx-auto w-full max-w-[620px] overflow-hidden rounded-[27px] border-2 border-white/90 bg-white shadow-[0_30px_90px_rgba(0,0,0,0.3)] lg:ml-auto"
+          className="relative sm:block hidden z-20 mx-auto w-full max-w-[620px] overflow-hidden rounded-[27px] border-2 border-white/90 bg-white shadow-[0_30px_90px_rgba(0,0,0,0.3)] lg:ml-auto"
         >
 
           {/* FORM HEADER */}

@@ -289,13 +289,7 @@ export default function Navbar() {
 
           {/* Right location information */}
           <div className="hidden items-center gap-2 text-xs font-medium text-white/75 lg:flex">
-            <MapPin
-              size={14}
-              className="shrink-0 text-secondary"
-            />
-            <span className="hover:underline">
-              Free layout & installation across Delhi NCR
-            </span>
+            GSTIN: 07ECEPM6891P1ZN
           </div>
         </div>
 
@@ -345,7 +339,7 @@ export default function Navbar() {
                     onMouseLeave={closeProducts}
                   >
                     <Link
-                    href="/our-products"
+                      href="/our-products"
                       type="button"
                       onClick={() => setProductsOpen((prev) => !prev)}
                       onFocus={openProducts}
@@ -572,11 +566,8 @@ export default function Navbar() {
           </div>
         </div>
       </div>
-      {openPopup && (
-        <InquiryPopup
-          onClose={() => setOpenPopup(false)}
-        />
-      )}
+
+      {openPopup && (<InquiryPopup onClose={() => setOpenPopup(false)} />)}
     </header>
   );
 }

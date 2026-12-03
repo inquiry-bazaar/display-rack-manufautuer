@@ -33,15 +33,15 @@ const stats = [
         icon: Award,
     },
     {
-        value: 500,
+        value: 5000,
         suffix: "+",
         label: "Projects Delivered",
         icon: Layers3,
     },
     {
-        value: 300,
+        value: 150,
         suffix: "+",
-        label: "Happy Clients",
+        label: "Employees & Experts",
         icon: UsersRound,
     },
     {
@@ -337,7 +337,7 @@ export default function About() {
                                                 )}
                                             </div>
 
-                                            <p className="mt-1 md:mt-3 max-w-[110px] text-[11px] font-semibold leading-[1.5] text-primary/80">
+                                            <p className="mt-1 md:mt-3 max-w-[200px] text-[11px] font-semibold leading-[1.5] text-primary/80">
                                                 {stat.label}
                                             </p>
                                         </div>

@@ -189,7 +189,7 @@ Please share the package price.`;
           MAIN CONTENT
       ====================================== */}
 
-      <div className="relative z-10 mx-auto grid min-h-[850px] max-w-[1800px] items-center gap-12 px-5 py-6 sm:px-8 lg:min-h-[680px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-16 lg:py-10">
+      <div className="relative z-10 mx-auto grid min-h-[500px] max-w-[1800px] items-center gap-12 px-5 py-6 sm:px-8 lg:min-h-[680px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-6 lg:px-16 lg:py-10">
 
         {/* ======================================
             LEFT CONTENT
@@ -306,7 +306,7 @@ Please share the package price.`;
             delay: 0.2,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="relative z-20 mx-auto w-full max-w-[550px] rounded-[27px] bg-gradient-to-br from-white to-[#f4f4f7] p-6 text-[#101f32] shadow-[0_25px_70px_rgba(0,0,0,0.28)] sm:p-8 lg:ml-auto lg:mr-0 lg:p-8"
+          className="relative sm:block hidden z-20 mx-auto w-full max-w-[550px] rounded-[27px] bg-gradient-to-br from-white to-[#f4f4f7] p-6 text-[#101f32] shadow-[0_25px_70px_rgba(0,0,0,0.28)] sm:p-8 lg:ml-auto lg:mr-0 lg:p-8"
         >
 
           {/* FORM HEADING */}

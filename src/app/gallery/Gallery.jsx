@@ -3,7 +3,13 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 
 const categories = [
-    { name: "Micro Appliance Racks", image: "/gallery/arya-display-rack-25.webp" },
+    { name: "Retail Display Racks", image: "/gallery/1.jpeg" },
+    { name: "Commercial Shelving", image: "/gallery/2.jpeg" },
+    { name: "Vegetable Display Racks", image: "/gallery/3.jpeg" },
+    { name: "Grocery Display Racks", image: "/gallery/4.jpeg" },
+    { name: "Supermarket Racks", image: "/gallery/5.jpeg" },
+    { name: "Convenience Store", image: "/gallery/6.jpeg" },
+    { name: "Micro Appliance Racks", image: "/gallery/7.jpeg" },
 ]
 
 export default function Gallery() {

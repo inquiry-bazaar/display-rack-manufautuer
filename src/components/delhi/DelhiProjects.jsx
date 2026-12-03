@@ -27,7 +27,7 @@ const projects = [
     racks: "8 wall racks",
     gondolas: "2 gondolas",
     days: "3 days",
-    image: "/industries/1.webp",
+    image: "/gallery/4.jpeg",
     bg: "bg-[#efffe6]",
     link: "/projects/gupta-mart",
   },
@@ -40,7 +40,7 @@ const projects = [
     racks: "12 wall racks",
     gondolas: "3 gondolas",
     days: "4 days",
-     image: "/industries/2.webp",
+    image: "/gallery/5.jpeg",
     bg: "bg-[#fff0e5]",
     link: "/projects/sharma-supermarket",
   },
@@ -53,7 +53,7 @@ const projects = [
     racks: "10 wall racks",
     gondolas: "2 gondolas",
     days: "3 days",
-     image: "/industries/3.webp",
+    image: "/gallery/6.jpeg",
     bg: "bg-[#eaf7ff]",
     link: "/projects/verma-store",
   },
@@ -66,7 +66,7 @@ const projects = [
     racks: "18 wall racks",
     gondolas: "4 gondolas",
     days: "5 days",
-     image: "/industries/4.webp",
+    image: "/gallery/7.jpeg",
     bg: "bg-[#f5efff]",
     link: "/projects/kumar-fresh-mart",
   },
@@ -168,7 +168,7 @@ export default function DelhiProjects() {
                 y: -8,
                 transition: { duration: 0.3 },
               }}
-              className={`group flex min-w-0 flex-col rounded-[28px] p-4 sm:p-5 ${project.bg}`}
+              className={`group flex min-w-0 flex-col rounded-[28px] ${project.bg}`}
             >
 
               {/* PROJECT IMAGE */}
@@ -197,7 +197,7 @@ export default function DelhiProjects() {
 
               {/* PROJECT NAME */}
 
-              <div className="px-1 py-4">
+              <div className="px-3 py-4">
 
                 <h3 className="text-[24px] font-extrabold leading-tight tracking-tight text-[#102443] sm:text-base">
                   {project.name}
@@ -205,7 +205,7 @@ export default function DelhiProjects() {
 
                 {/* LOCATION */}
 
-                <div className="mt-2 flex items-center gap-3 text-[#102443]">
+                <div className="my-2 flex items-center gap-3 text-[#102443]">
                   <FaMapMarkerAlt className="shrink-0 text-xl text-[#f36b0b]" />
 
                   <span className="text-base font-semibold sm:text-lg">
@@ -213,22 +213,16 @@ export default function DelhiProjects() {
                   </span>
                 </div>
 
+                <Link
+                  href="/gallery"
+                  className="group/btn mt-auto mt-7 flex  items-center justify-center gap-5 rounded-full bg-[#ff6900] px-7 py-4 md:px-3 md:py-4 text-sm font-extrabold text-white transition-all duration-300 hover:bg-[#e95b00] hover:shadow-lg hover:shadow-orange-500/25"
+                >
+                  View Project
+
+                  <FaArrowRight className="text-xl transition-transform duration-300 group-hover/btn:translate-x-2" />
+                </Link>
               </div>
 
-              {/* PROJECT STATS */}
-
-            
-
-              {/* PROJECT BUTTON */}
-
-              <Link
-                href="/gallery"
-                className="group/btn mt-auto mt-7 flex  items-center justify-center gap-5 rounded-full bg-[#ff6900] px-7 py-4 md:px-3 md:py-4 text-sm font-extrabold text-white transition-all duration-300 hover:bg-[#e95b00] hover:shadow-lg hover:shadow-orange-500/25"
-              >
-                View Project
-
-                <FaArrowRight className="text-xl transition-transform duration-300 group-hover/btn:translate-x-2" />
-              </Link>
 
             </motion.div>
           ))}
