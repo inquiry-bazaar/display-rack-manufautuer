@@ -53,17 +53,15 @@ export default function HowWeWork() {
     const durationRef = useRef(0);
     const [activeStep, setActiveStep] = useState(0);
 
+
     useGSAP(
         () => {
             const section = sectionRef.current;
             const video = videoRef.current;
-            const content = contentRef.current;
 
-            if (!section || !video || !content) return;
+            if (!section || !video) return;
 
-            const reducedMotion = window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches;
+            const mm = gsap.matchMedia();
 
             const handleMetadata = () => {
                 durationRef.current = Number.isFinite(video.duration)
@@ -80,80 +78,121 @@ export default function HowWeWork() {
                 handleMetadata();
             }
 
-            if (reducedMotion) {
-                return () => {
-                    video.removeEventListener(
-                        "loadedmetadata",
-                        handleMetadata
-                    );
-                };
-            }
-
             const progressBars = gsap.utils.toArray(
                 "[data-work-progress]",
                 section
             );
 
-            const updateStep = (index) => {
-                if (activeRef.current === index) return;
+            const updateStep = (progress) => {
+                const index = Math.min(
+                    Math.floor(progress * steps.length),
+                    steps.length - 1
+                );
 
-                activeRef.current = index;
-                setActiveStep(index);
+                if (activeRef.current !== index) {
+                    activeRef.current = index;
+                    setActiveStep(index);
+                }
             };
 
-            const trigger = ScrollTrigger.create({
-                trigger: section,
-                start: "top top",
-                end: "+=2400",
+            // DESKTOP
+            mm.add("(min-width: 768px)", () => {
+                const trigger = ScrollTrigger.create({
+                    trigger: section,
+                    start: "top top",
+                    end: "+=2400",
+                    pin: true,
+                    scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
 
-                pin: true,
-                pinSpacing: true,
-                scrub: 1,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
+                    onUpdate: (self) => {
+                        const progress = self.progress;
 
-                onUpdate: (self) => {
-                    const progress = self.progress;
+                        updateStep(progress);
 
-                    const index = Math.min(
-                        Math.floor(progress * steps.length),
-                        steps.length - 1
-                    );
+                        const duration = durationRef.current;
 
-                    updateStep(index);
+                        if (duration > 0 && video.readyState >= 2) {
+                            const targetTime = Math.min(
+                                progress * duration,
+                                Math.max(0, duration - 0.05)
+                            );
 
-                    const duration = durationRef.current;
-
-                    if (duration > 0 && video.readyState >= 1) {
-                        const targetTime = Math.min(
-                            progress * duration,
-                            Math.max(0, duration - 0.05)
-                        );
-
-                        if (
-                            Math.abs(video.currentTime - targetTime) > 0.03
-                        ) {
-                            video.currentTime = targetTime;
+                            if (
+                                Math.abs(video.currentTime - targetTime) > 0.05
+                            ) {
+                                video.currentTime = targetTime;
+                            }
                         }
-                    }
 
-                    progressBars.forEach((bar, i) => {
-                        const segmentProgress = gsap.utils.clamp(
-                            0,
-                            1,
-                            progress * steps.length - i
-                        );
+                        progressBars.forEach((bar, i) => {
+                            const segmentProgress = gsap.utils.clamp(
+                                0,
+                                1,
+                                progress * steps.length - i
+                            );
 
-                        gsap.set(bar, {
-                            scaleX: segmentProgress,
-                            transformOrigin: "left center",
+                            gsap.set(bar, {
+                                scaleX: segmentProgress,
+                                transformOrigin: "left center",
+                            });
                         });
-                    });
-                },
+                    },
+                });
+
+                return () => trigger.kill();
+            });
+
+            // MOBILE
+            mm.add("(max-width: 767px)", () => {
+                const trigger = ScrollTrigger.create({
+                    trigger: section,
+                    start: "top center",
+                    end: "bottom center",
+                    scrub: 0.5,
+
+                    onUpdate: (self) => {
+                        const progress = self.progress;
+
+                        updateStep(progress);
+
+                        const duration = durationRef.current;
+
+                        if (duration > 0 && video.readyState >= 2) {
+                            const targetTime = Math.min(
+                                progress * duration,
+                                Math.max(0, duration - 0.05)
+                            );
+
+                            if (
+                                Math.abs(video.currentTime - targetTime) > 0.08
+                            ) {
+                                video.currentTime = targetTime;
+                            }
+                        }
+
+                        progressBars.forEach((bar, i) => {
+                            const segmentProgress = gsap.utils.clamp(
+                                0,
+                                1,
+                                progress * steps.length - i
+                            );
+
+                            gsap.set(bar, {
+                                scaleX: segmentProgress,
+                                transformOrigin: "left center",
+                            });
+                        });
+                    },
+                });
+
+                return () => trigger.kill();
             });
 
             return () => {
-                trigger.kill();
+                mm.revert();
+
                 video.removeEventListener(
                     "loadedmetadata",
                     handleMetadata
@@ -162,6 +201,7 @@ export default function HowWeWork() {
         },
         { scope: sectionRef }
     );
+
 
     const step = steps[activeStep];
 

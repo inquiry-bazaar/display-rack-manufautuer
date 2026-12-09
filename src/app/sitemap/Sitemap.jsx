@@ -44,6 +44,24 @@ const mainPages = [
         icon: Package,
     },
     {
+        title: "Supermarket Racks in Noida",
+        description: "Explore supermarket rack solutions and services in Noida.",
+        href: "/supermarket-racks-in-noida",
+        icon: Map,
+    },
+    {
+        title: "Supermarket Racks in Delhi",
+        description: "Explore supermarket rack solutions and services in Delhi.",
+        href: "/supermarket-racks-in-delhi",
+        icon: Map,
+    },
+    {
+        title: "Supermarket Racks in Gurugram",
+        description: "Explore supermarket rack solutions and services in Gurugram.",
+        href: "/supermarket-racks-in-gurugram",
+        icon: Map,
+    },
+    {
         title: "Our Articles",
         description: "Read news, ideas, and retail display advice.",
         href: "/our-articles",

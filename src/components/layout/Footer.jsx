@@ -180,7 +180,7 @@ Mobile: NA`;
   };
 
   return (
-    <footer className="relative bg-white px-4 py-4">
+    <footer className="relative bg-white px-4 py-4 sm:mb-0 mb-20">
       {/* Main rounded footer */}
 
       <div className="relative mx-auto max-w-[1800px] overflow-hidden rounded-[24px] bg-[#F7F8F2] px-5 pb-8 pt-12 sm:rounded-[32px] sm:px-8 sm:pt-14 lg:rounded-[36px] lg:px-12 lg:pt-10 xl:px-16">

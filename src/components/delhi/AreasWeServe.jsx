@@ -21,7 +21,7 @@ const areas = [
         title: "North & North-West Delhi",
         icon: MapPinned,
         locations: "Rohini, Pitampura, Shalimar Bagh, Model Town, Ashok Vihar",
-        days: "[X] days",
+        days: "3 days",
     },
     {
         id: "02",

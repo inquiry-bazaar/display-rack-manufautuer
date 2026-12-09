@@ -13,18 +13,18 @@ import React from 'react'
 
 export default function page() {
   return (
-   <>
-   <DelhiHero/>
-   <StatsSection/>
-   <WhyChooseUs/>
-   <AreasWeServe/>
-  <Products city={"delhi"}/>
-   <RackPricingSection/>
-   <DelhiPromise/>
-   <HowItWorksDelhi/>
-   <DelhiProjects/>
-   <DelhiTestimonials/>
-   <DelhiFAQ/>
-   </>
+    <>
+      <DelhiHero />
+      <StatsSection />
+      <Products city={"delhi"} />
+      <WhyChooseUs />
+      <AreasWeServe />
+      <RackPricingSection />
+      <DelhiPromise />
+      <HowItWorksDelhi />
+      <DelhiProjects />
+      <DelhiTestimonials />
+      <DelhiFAQ />
+    </>
   )
 }

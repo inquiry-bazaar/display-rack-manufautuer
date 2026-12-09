@@ -17,7 +17,7 @@ const projects = [
     category: "SOCIETY STORE",
     title: "Green Valley Daily Mart",
     location: "Sector 45, Gurugram",
-    image: "/why1.webp",
+    image: "/gallery/1.jpeg",
     size: "350 sq ft",
     details: [
       { icon: FaRulerCombined, text: "350 sq ft" },
@@ -28,7 +28,7 @@ const projects = [
     category: "DARK STORE",
     title: "QuickCommerce Fulfilment",
     location: "Udyog Vihar, Gurugram",
-    image: "/why2.webp",
+    image: "/gallery/2.jpeg",
     size: "5,000 sq ft",
     details: [
       { icon: FaRulerCombined, text: "5,000 sq ft" },
@@ -40,7 +40,7 @@ const projects = [
     category: "PREMIUM STORE",
     title: "The Gourmet Basket",
     location: "Golf Course Road, Gurugram",
-     image: "/why3.webp",
+    image: "/gallery/3.jpeg",
     size: "1,200 sq ft",
     details: [
       { icon: FaRulerCombined, text: "1,200 sq ft" },
@@ -138,7 +138,7 @@ export default function GurugramProjects() {
 
           {projects.map((project, index) => (
             <motion.a
-            href="/gallery"
+              href="/gallery"
               key={project.title}
               variants={cardAnimation}
               whileHover={{
@@ -188,7 +188,7 @@ export default function GurugramProjects() {
 
                 {/* DIVIDER */}
 
-              
+
 
                 {/* PROJECT DETAILS */}
 

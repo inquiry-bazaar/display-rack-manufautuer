@@ -67,10 +67,10 @@ export default function DelhiHero() {
   const animationProps = reduceMotion
     ? {}
     : {
-        initial: "hidden",
-        whileInView: "visible",
-        viewport: { once: true, amount: 0.15 },
-      };
+      initial: "hidden",
+      whileInView: "visible",
+      viewport: { once: true, amount: 0.15 },
+    };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -101,9 +101,8 @@ export default function DelhiHero() {
         email: submittedForm.email || "NA",
         place: submittedForm.area,
         product: submittedForm.storeType,
-        message: `Store Size: ${
-          submittedForm.shopSize || "Not specified"
-        } sq ft`,
+        message: `Store Size: ${submittedForm.shopSize || "Not specified"
+          } sq ft`,
       };
 
       const { data } = await axios.post(
@@ -176,11 +175,11 @@ Please arrange a free site visit and share the rack layout and quotation.`;
       />
 
       {/* Background Overlay */}
-      <div className="absolute inset-0 -z-10 bg-[#0F1B2D]/80" />
+      <div className="absolute inset-0 -z-10 bg-[#0F1B2D]/40" />
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071729]/65 via-[#0F1B2D]/45 to-[#0F1B2D]/65" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#071729]/25 via-[#0F1B2D]/15 to-[#0F1B2D]/5" />
 
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071729]/25 via-transparent to-transparent" />
+      {/* <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#071729]/25 via-transparent to-transparent" /> */}
 
       {/* Decorative Orange Accent */}
       <div className="absolute -right-40 -top-48 -z-10 h-[450px] w-[450px] rounded-full bg-[#F58220]/10 blur-[100px]" />
@@ -213,7 +212,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             {/* Heading */}
             <motion.h1
               variants={fadeUp}
-              className="mt-7 max-w-[760px] text-[37px] font-extrabold leading-[1.1] tracking-[-1.7px] sm:text-[48px] lg:text-[56px] xl:text-[62px]"
+              className="mt-5 max-w-[760px] text-[37px] font-extrabold leading-[1.1] tracking-[-1.7px] sm:text-[48px] lg:text-[56px] xl:text-[62px]"
             >
               Supermarket Rack Manufacturer in{" "}
               <span className="relative inline-block whitespace-nowrap text-[#F58220]">
@@ -240,7 +239,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             </motion.div>
 
             {/* Description */}
-            <motion.p
+            {/* <motion.p
               variants={fadeUp}
               className="mt-4 max-w-[650px] text-[14px] md:leading-[1.9] text-[#C7D0DD] sm:text-[15px]"
             >
@@ -248,7 +247,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
               factory and fits them across Delhi, from Rohini and
               Pitampura to Dwarka, Laxmi Nagar and Saket. You see
               the layout and the full price before you pay anything.
-            </motion.p>
+            </motion.p> */}
 
             {/* Benefits */}
             <motion.div
@@ -278,7 +277,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
             {/* Trust Rating */}
             <motion.div
               variants={fadeUp}
-              className="mt-4 md:mt-8 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/15 pt-3 md:pt-6"
+              className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-white/15 pt-2 md:pt-4"
             >
               <div className="flex items-center gap-1 text-[#F58220]">
                 {Array.from({ length: 5 }).map((_, i) => (
@@ -326,7 +325,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
               delay: 0.15,
               ease,
             }}
-            className="relative mx-auto w-full max-w-[520px] lg:ml-auto"
+            className="relative mx-auto sm:block hidden w-full max-w-[520px] lg:ml-auto"
           >
 
             {/* Orange Top Accent */}
@@ -356,10 +355,10 @@ Please arrange a free site visit and share the rack layout and quotation.`;
               </div>
 
               {/* Small Trust Strip */}
-              <div className="mb-3 md:mb-6 flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-3 py-2.5 text-[12px] font-medium text-[#5D6979]">
+              {/* <div className="mb-3 md:mb-6 flex items-center gap-2 rounded-lg bg-[#F8FAFC] px-3 py-2.5 text-[12px] font-medium text-[#5D6979]">
                 <Clock3 size={16} className="shrink-0 text-[#F58220]" />
                 Free consultation for Delhi retail businesses
-              </div>
+              </div> */}
 
               {/* Form */}
               <form
@@ -369,44 +368,44 @@ Please arrange a free site visit and share the rack layout and quotation.`;
 
                 {/* Name */}
 
-                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div>
-                  <label
-                    htmlFor="delhi-name"
-                    className="mb-2 block text-[13px] font-bold text-[#263447]"
-                  >
-                    Your Name <span className="text-[#F58220]">*</span>
-                  </label>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label
+                      htmlFor="delhi-name"
+                      className="mb-2 block text-[13px] font-bold text-[#263447]"
+                    >
+                      Your Name <span className="text-[#F58220]">*</span>
+                    </label>
 
-                  <input
-                    id="delhi-name"
-                    name="name"
-                    type="text"
-                    placeholder="Enter your full name"
-                    autoComplete="name"
-                    required
-                    className={inputClass}
-                  />
-                </div>
+                    <input
+                      id="delhi-name"
+                      name="name"
+                      type="text"
+                      placeholder="Enter your full name"
+                      autoComplete="name"
+                      required
+                      className={inputClass}
+                    />
+                  </div>
 
-                {/* Email */}
-                <div>
-                  <label
-                    htmlFor="delhi-email"
-                    className="mb-2 block text-[13px] font-bold text-[#263447]"
-                  >
-                    Email Address
-                  </label>
+                  {/* Email */}
+                  <div>
+                    <label
+                      htmlFor="delhi-email"
+                      className="mb-2 block text-[13px] font-bold text-[#263447]"
+                    >
+                      Email Address
+                    </label>
 
-                  <input
-                    id="delhi-email"
-                    name="email"
-                    type="email"
-                    placeholder="Enter your email address"
-                    autoComplete="email"
-                    className={inputClass}
-                  />
-                </div>
+                    <input
+                      id="delhi-email"
+                      name="email"
+                      type="email"
+                      placeholder="Enter your email address"
+                      autoComplete="email"
+                      className={inputClass}
+                    />
+                  </div>
                 </div>
 
                 {/* Phone */}
@@ -517,11 +516,10 @@ Please arrange a free site visit and share the rack layout and quotation.`;
                   <div
                     role="status"
                     aria-live="polite"
-                    className={`rounded-lg px-3 py-3 text-[13px] font-medium ${
-                      formStatus.type === "success"
-                        ? "bg-green-50 text-green-700"
-                        : "bg-red-50 text-red-600"
-                    }`}
+                    className={`rounded-lg px-3 py-3 text-[13px] font-medium ${formStatus.type === "success"
+                      ? "bg-green-50 text-green-700"
+                      : "bg-red-50 text-red-600"
+                      }`}
                   >
                     {formStatus.message}
                     {whatsappUrl && (
@@ -565,17 +563,17 @@ Please arrange a free site visit and share the rack layout and quotation.`;
                 </motion.button>
 
                 {/* Privacy */}
-                <div className="flex items-start justify-center gap-2 text-center text-[11.5px] leading-relaxed text-[#788393]">
+                {/* <div className="flex items-start justify-center gap-2 text-center text-[11.5px] leading-relaxed text-[#788393]">
                   <ShieldCheck
                     size={16}
                     className="mt-0.5 shrink-0 text-[#F58220]"
                   />
                   No advance for the site visit · We never share your number
-                </div>
+                </div> */}
               </form>
 
               {/* WhatsApp */}
-              <div className="mt-3 md:mt-6 border-t border-[#EDF0F3] pt-5">
+              {/* <div className="mt-3 md:mt-6 border-t border-[#EDF0F3] pt-5">
                 <a
                   href="https://wa.me/918587901795"
                   target="_blank"
@@ -593,7 +591,7 @@ Please arrange a free site visit and share the rack layout and quotation.`;
                     className="transition-transform group-hover:translate-x-1"
                   />
                 </a>
-              </div>
+              </div> */}
             </div>
           </motion.div>
 

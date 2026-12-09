@@ -10,6 +10,7 @@ import {
   Mail,
   PhoneCall,
 } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
 
 const navItems = [
   {
@@ -29,9 +30,10 @@ const navItems = [
     featured: true,
   },
   {
-    name: "Contact",
-    href: "/contact-us",
-    icon: Mail,
+    name: "Whatsapp",
+    href: "https://wa.me/918587901795",
+    icon: FaWhatsapp,
+    external: true,
   },
   {
     name: "Call Us",
@@ -46,10 +48,10 @@ export default function MobileBottomNav() {
 
   return (
     <nav
-      className="md:hidden fixed bottom-0 left-0 z-[9999] w-full px-3 pb-[max(env(safe-area-inset-bottom),12px)] pt-3"
+      className="md:hidden fixed bottom-0 left-0 z-[9999] w-full"
       aria-label="Mobile navigation"
     >
-      <div className="relative flex h-[76px] items-center justify-between rounded-[26px] border border-white/80 bg-white/95 px-1 shadow-[0_-5px_35px_rgba(15,35,75,0.12)] backdrop-blur-xl">
+      <div className="relative flex h-[70px] items-center justify-between border border-white/80 bg-white/95 px-2 shadow-[0_-5px_35px_rgba(15,35,75,0.12)] backdrop-blur-xl">
 
         {navItems.map((item) => {
           const Icon = item.icon;
@@ -57,12 +59,12 @@ export default function MobileBottomNav() {
           const active = item.href === "/"
             ? pathname === "/"
             : !item.external &&
-              (pathname === item.href ||
-                pathname.startsWith(item.href + "/"));
+            (pathname === item.href ||
+              pathname.startsWith(item.href + "/"));
 
           const commonClasses = item.featured
             ? "relative -mt-9 flex flex-col items-center"
-            : "flex flex-1 flex-col items-center justify-center gap-1 py-2";
+            : "flex flex-1 flex-col items-center justify-center py-2";
 
           const content = (
             <>
@@ -79,11 +81,10 @@ export default function MobileBottomNav() {
               ) : (
                 <>
                   <div
-                    className={`flex h-9 w-12 items-center justify-center rounded-2xl transition-all duration-300 ${
-                      active
-                        ? "bg-[#EAF1FF] text-[#f58220]"
-                        : "text-gray-500"
-                    }`}
+                    className={`flex h-9 w-12 items-center justify-center rounded-2xl transition-all duration-300 ${active
+                      ? "bg-[#EAF1FF] text-[#f58220]"
+                      : "text-gray-500"
+                      }`}
                   >
                     <Icon
                       size={21}
@@ -92,17 +93,16 @@ export default function MobileBottomNav() {
                   </div>
 
                   <span
-                    className={`text-[10px] font-semibold tracking-wide ${
-                      active
-                        ? "text-[#f58220]"
-                        : "text-gray-500"
-                    }`}
+                    className={`text-[10px] font-semibold tracking-wide ${active
+                      ? "text-[#f58220]"
+                      : "text-gray-500"
+                      }`}
                   >
                     {item.name}
                   </span>
 
                   {active && (
-                    <span className="absolute bottom-1 h-[3px] w-6 rounded-full bg-[#f58220]" />
+                    <span className="absolute bottom-2 h-[3px] w-6 rounded-full bg-[#f58220]" />
                   )}
                 </>
               )}

@@ -12,13 +12,13 @@ import {
 
 const stats = [
   {
-    value: 10,
+    value: 15,
     suffix: "+",
     label: "Years of Experience",
     icon: CalendarDays,
   },
   {
-    value: 500,
+    value: 5000,
     suffix: "+",
     label: "Projects Delivered",
     icon: Layers3,
@@ -119,7 +119,7 @@ export default function StatsSection() {
                   delay: index * 0.13,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group flex min-w-0 flex-col items-start px-4 py-7 sm:px-5 sm:py-9 lg:px-4fix xl:px-10"
+                className="group flex min-w-0 flex-col items-start px-4 py-7 sm:px-5 sm:py-9 lg:px-4 xl:px-6"
               >
 
                 {/* Number + Icon */}

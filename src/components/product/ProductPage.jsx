@@ -402,7 +402,7 @@ export default function ProductPage({
             ============================================== */}
             <section
                 ref={heroRef}
-                className="relative isolate min-h-[260px] overflow-hidden bg-primary sm:min-h-[280px] lg:min-h-[310px]"
+                className="relative isolate min-h-[60px] overflow-hidden bg-primary sm:min-h-[280px] lg:min-h-[310px]"
             >
                 {/* Background Image */}
 
@@ -451,9 +451,9 @@ export default function ProductPage({
 
                 {/* Banner Content */}
 
-                <div className="relative mx-auto flex min-h-[260px] max-w-[1500px] flex-col justify-center px-5 py-10 sm:min-h-[280px] sm:px-8 lg:min-h-[310px] lg:px-12">
+                <div className="relative mx-auto flex min-h-[60px] max-w-[1500px] flex-col justify-center px-5 py-5 sm:py-10 sm:min-h-[280px] sm:px-8 lg:min-h-[310px] lg:px-12">
                     {/* Breadcrumb */}
-                    <div className="product-hero-content mb-6 flex max-w-[950px] flex-wrap items-center gap-2 text-[11px] font-medium text-white/95 sm:text-xs">
+                    <div className="product-hero-content sm:mb-6 flex max-w-[950px] flex-wrap items-center gap-2 text-[11px] font-medium text-white/95 sm:text-xs">
                         <Link
                             href="/"
                             className="transition-colors hover:text-secondary"
@@ -482,7 +482,7 @@ export default function ProductPage({
                     </div>
 
                     {/* Eyebrow */}
-                    <div className="product-hero-content mb-4 flex items-center gap-3">
+                    <div className="product-hero-content mb-4 sm:flex hidden items-center gap-3">
 
                         <span className="h-[3px] w-10 bg-secondary sm:w-14" />
 
@@ -492,7 +492,7 @@ export default function ProductPage({
                     </div>
 
                     {/* Product Title */}
-                    <h1 className="product-hero-content max-w-[850px] font-heading text-[clamp(1.9rem,3.5vw,3.7rem)] font-extrabold leading-[1.15] tracking-[-0.04em] text-white lg:max-w-[62%]">
+                    <h1 className="product-hero-content sm:flex hidden max-w-[850px] font-heading text-[clamp(1.9rem,3.5vw,3.7rem)] font-extrabold leading-[1.15] tracking-[-0.04em] text-white lg:max-w-[62%]">
                         {product.name}
                         <span className="text-secondary">
                             .
@@ -504,12 +504,11 @@ export default function ProductPage({
             {/* ==============================================
                 PRODUCT MAIN SECTION
             ============================================== */}
-            <section className="py-10">
+            <section className="sm:py-10 py-5">
 
-                <div className="mx-auto max-w-[1500px] px-5 sm:px-8 lg:px-12">
+                <div className="mx-auto max-w-[1500px] px-4 sm:px-8 lg:px-12">
                     <div className="grid items-start gap-10 lg:grid-cols-[1.08fr_1fr] lg:gap-12 xl:gap-16">
                         <div className="product-gallery-reveal min-w-0">
-
                             <div
                                 className={`grid gap-3 sm:gap-4 ${gallery.length > 1
                                     ? "sm:grid-cols-[85px_minmax(0,1fr)] xl:grid-cols-[100px_minmax(0,1fr)]"
@@ -645,19 +644,10 @@ export default function ProductPage({
                                     </div> */}
                                 </div>
                             </div>
-
-                            <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted">
-
-                                <ZoomIn size={15} />
-
-                                Click the zoom icon to enlarge the product image.
-                            </p>
                         </div>
 
                         <div className="min-w-0 lg:py-2">
-
                             {/* Category Badge */}
-
                             {category && (
                                 <Link
                                     href={`/${category.slug}`}
@@ -673,7 +663,6 @@ export default function ProductPage({
                             )}
 
                             {/* Product Heading */}
-
                             <h2 className="product-info-reveal font-heading text-[clamp(1.9rem,3vw,3.2rem)] font-extrabold leading-[1.15] tracking-[-0.045em] text-primary">
                                 {product.name}
                                 <span className="text-secondary">
@@ -682,13 +671,11 @@ export default function ProductPage({
                             </h2>
 
                             {/* Description */}
-
                             <p className="product-info-reveal mt-5 text-sm leading-[1.85] text-foreground/80 sm:text-base">
                                 {description}
                             </p>
 
                             {/* Product Highlights */}
-
                             <div className="product-info-reveal mt-6 grid grid-cols-1 gap-x-5 gap-y-4 border-y border-border py-6 min-[480px]:grid-cols-2">
 
                                 {defaultFeatures.map(
@@ -717,10 +704,9 @@ export default function ProductPage({
                             </div>
 
                             {/* Primary CTA Buttons */}
-
-                            <div className="product-info-reveal mt-7 grid grid-cols-1 gap-3 min-[480px]:grid-cols-2">
+                            <div className="product-info-reveal mt-7 sm:gap-3 gap-2 grid grid-cols-2">
                                 <button onClick={() => setOpenPopup(true)}
-                                    className="group flex min-h-[56px] items-center justify-center gap-3 rounded-lg bg-secondary px-4 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(245,130,32,0.25)]"
+                                    className="group flex min-h-[56px] items-center justify-center sm:gap-3 gap-1 rounded-lg bg-secondary sm:px-4 px-2 py-4 text-sm font-extrabold text-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_10px_25px_rgba(245,130,32,0.25)]"
                                 >
                                     <FileText size={21} />
 
@@ -734,7 +720,7 @@ export default function ProductPage({
 
                                 <a
                                     href={`tel:${PHONE}`}
-                                    className="group flex min-h-[56px] items-center justify-center gap-3 rounded-lg border-[1.5px] border-primary px-4 py-4 text-sm font-extrabold text-primary transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:text-white"
+                                    className="group flex min-h-[56px] items-center justify-center sm:gap-3 gap-1 rounded-lg border-[1.5px] border-primary sm:px-4 px-2 py-4 text-sm font-extrabold text-primary transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:text-white"
                                 >
                                     <Phone size={19} />
 
@@ -743,7 +729,6 @@ export default function ProductPage({
                             </div>
 
                             {/* WhatsApp Inquiry */}
-
                             <a
                                 href={whatsappUrl}
                                 target="_blank"
